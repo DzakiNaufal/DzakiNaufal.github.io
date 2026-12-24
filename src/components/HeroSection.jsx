@@ -1,79 +1,55 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { content } from '../data/content';
+import Contour from './Contour';
+
+const jakartaTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit',
+});
+
+function LocalTime() {
+  const [time, setTime] = useState(() => jakartaTime.format());
+  useEffect(() => {
+    const interval = setInterval(() => setTime(jakartaTime.format()), 10000);
+    return () => clearInterval(interval);
+  }, []);
+  return <span className="local-time">Jakarta · {time} WIB</span>;
+}
 
 export default function HeroSection({ lang }) {
   const [copied, setCopied] = useState(false);
-  const [time, setTime] = useState('');
   const t = content[lang].hero;
 
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const options = {
-        timeZone: 'Asia/Jakarta',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false,
-      };
-      setTime(new Intl.DateTimeFormat('id-ID', options).format(now));
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const copyEmail = () => {
-    navigator.clipboard.writeText('dzakinaufal976@gmail.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText('dzakinaufal976@gmail.com');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.hash = 'contact';
+    }
+  }
 
   return (
-    <section className="hero-open-section" id="top">
-      {/* Live Status Strip */}
-      <div className="hero-status-strip">
-        <span className="badge badge-status">
-          <span className="status-indicator"></span>
-          {t.status}
-        </span>
-        <span className="hero-status-divider" aria-hidden="true">·</span>
-        <span className="hero-time-badge font-mono">
-          <span className="hero-clock-icon" aria-hidden="true">⏱</span>
-          {time || '00:00:00'} WIB
-        </span>
-        <span className="hero-status-divider" aria-hidden="true">·</span>
-        <span className="hero-loc-badge font-mono">Jakarta, ID</span>
+    <section className="hero" id="top">
+      <Contour />
+      <div className="hero-copy">
+        <p className="availability">{t.status}</p>
+        <h1>{t.name}<span aria-hidden="true">.</span></h1>
+        <p className="bio">{t.bio}</p>
       </div>
-
-      {/* Main Open Hero Content */}
-      <div className="hero-open-content">
-        <h1 className="hero-open-name">{t.name}</h1>
-        <p className="hero-open-role">{t.role}</p>
-        <p className="hero-open-lede">{t.bio}</p>
-
-        <div className="hero-open-actions">
-          <a href="#projects" className="btn btn-primary">
-            {t.ctaProjects} <span aria-hidden="true">↘</span>
-          </a>
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={copyEmail}
-            title="Salin alamat email"
-          >
-            {copied ? t.emailCopied : `${t.ctaEmail} ✉`}
-          </button>
-          <a
-            href="https://github.com/DzakiNaufal"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-ghost"
-          >
-            {t.ctaGithub} <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+      <div className="hero-actions">
+        <a className="button primary" href="#projects">{t.ctaProjects} <span aria-hidden="true">↓</span></a>
+        <button className="button" onClick={copyEmail} aria-live="polite">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <path d="m3 6 9 7 9-7" />
+          </svg>
+          {copied ? t.emailCopied : t.ctaEmail}
+        </button>
+        <a className="github-link" href="https://github.com/DzakiNaufal" target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <LocalTime />
       </div>
     </section>
   );
