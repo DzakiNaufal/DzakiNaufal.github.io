@@ -1,127 +1,100 @@
-/**
- * Kamus Konten Dwibahasa (Bilingual Content Dictionary: ID & EN)
- * Bahasa natural, santun, bersahaja, dan mewakili profil Mahasiswa D4 TRPL.
- */
-
 export const content = {
-  id: {
-    nav: {
-      projects: 'Proyek',
-      skills: 'Skill',
-      about: 'Tentang',
-      contact: 'Kontak',
+  "id": {
+    "nav": {
+      "projects": "Proyek",
+      "skills": "Keahlian",
+      "about": "Tentang",
+      "contact": "Kontak",
+      "light": "Mode terang",
+      "dark": "Mode gelap",
+      "commands": "Menu perintah"
     },
-    hero: {
-      greeting: 'Halo, saya',
-      name: 'Dzaki Naufal',
-      role: 'Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak',
-      bio: 'Saya merancang antarmuka web yang bersih dan membangun skrip komputasi praktis. Tertarik mendalami rekayasa perangkat lunak, logika pemrograman, dan arsitektur sistem.',
-      status: 'Terbuka untuk kolaborasi & proyek',
-      timeZoneLabel: 'WIB · UTC+7 (Jakarta, ID)',
-      ctaProjects: 'Lihat Proyek',
-      ctaEmail: 'Salin Email',
-      emailCopied: 'Email Disalin ✓',
-      ctaGithub: 'GitHub',
+    "hero": {
+      "bio": "Saya mahasiswa D4 TRPL. Saya membuat aplikasi web dan mengolah data dengan Python.",
+      "ctaProjects": "Lihat proyek",
+      "ctaEmail": "Salin email",
+      "emailCopied": "Tersalin"
     },
-    projectsHeader: {
-      kicker: 'Koleksi Proyek',
-      title: 'Proyek Terapan',
-      desc: 'Latihan pemrograman logika dan tata letak web yang diselesaikan secara mandiri.',
-      filterAll: 'Semua',
-      filterPython: 'Python',
-      filterWeb: 'Web',
-      btnDemo: 'Buka Proyek',
-      btnSource: 'Kode Sumber',
+    "projectsHeader": {
+      "title": "Proyek pilihan",
+      "filterLabel": "Saring proyek",
+      "filterAll": "Semua",
+      "filterPython": "Python",
+      "filterWeb": "Web",
+      "tryTerminal": "Coba terminal",
+      "close": "Tutup terminal"
     },
-    skills: {
-      kicker: 'Skill & Kemampuan',
-      title: 'Skill & Alat Kerja',
-      desc: 'Bahasa pemrograman, pengembangan web, dan perangkat yang saya gunakan dalam rekayasa perangkat lunak.',
-      statusActive: 'Aktif',
+    "skills": {
+      "title": "Keahlian & alat kerja"
     },
-    about: {
-      kicker: 'Tentang Saya',
-      quote: 'Menyukai pemrograman yang berakar pada kesederhanaan logika, arsitektur bersih, dan kejujuran teknis.',
-      p1: 'Saya Dzaki Naufal, mahasiswa D4 Teknologi Rekayasa Perangkat Lunak. Bidang ini memberi saya ruang luas untuk mendalami bagaimana merancang, membangun, dan mengelola perangkat lunak — mulai dari pemahaman logika dasar, pengelolaan data, hingga perancangan antarmuka yang nyaman digunakan.',
-      p2: 'Dalam keseharian, saya terbiasa menulis kode di lingkungan Linux, menyelesaikan persoalan komputasi praktis dengan Python, serta menyusun antarmuka web yang rapi tanpa kerumitan yang tidak perlu.',
-      p3: 'Senang mempelajari teknologi baru, memahami bagaimana sistem komputasi bekerja dari fondasinya, dan terbuka untuk berkolaborasi dalam pengembangan perangkat lunak.',
+    "about": {
+      "title": "Tentang saya",
+      "bio": "Saya belajar Teknologi Rekayasa Perangkat Lunak di program D4. Di Linux, saya menggunakan React untuk membuat antarmuka dan Jupyter untuk menguji ide dengan data. Saya terbuka untuk kolaborasi di bidang web dan analisis data."
     },
-    footer: {
-      copy: '© Dzaki Naufal',
-      emailCopied: 'Tersalin ✓',
-      backToTop: 'Ke Atas ↑',
+    "footer": {
+      "title": "Hubungi saya",
+      "backToTop": "Ke atas ↑"
     },
-    cmd: {
-      placeholder: 'Cari perintah atau tindakan...',
-      empty: 'Tidak ada perintah yang cocok.',
-      copyEmail: 'Salin Alamat Email',
-      emailCopied: 'Email Berhasil Disalin! ✓',
-      github: 'Kunjungi Profil GitHub',
-      toggleThemeDark: 'Beralih ke Mode Terang (Crisp Light)',
-      toggleThemeLight: 'Beralih ke Mode Gelap (Dark Zinc)',
-      toggleLang: 'Switch to English (Ganti Bahasa)',
-      gotoProjects: 'Lompat ke Daftar Proyek',
-      themeSub: 'Pengaturan tema antarmuka',
-    },
+    "cmd": {
+      "placeholder": "Cari perintah atau tindakan...",
+      "empty": "Tidak ada perintah yang cocok.",
+      "copyEmail": "Salin Alamat Email",
+      "emailCopied": "Email Berhasil Disalin! ✓",
+      "github": "Kunjungi Profil GitHub",
+      "toggleThemeDark": "Mode gelap",
+      "toggleThemeLight": "Mode terang",
+      "toggleLang": "Switch to English (Ganti Bahasa)",
+      "gotoProjects": "Lompat ke Daftar Proyek",
+      "themeSub": "Pengaturan tema antarmuka"
+    }
   },
-  en: {
-    nav: {
-      projects: 'Projects',
-      skills: 'Skills',
-      about: 'About',
-      contact: 'Contact',
+  "en": {
+    "nav": {
+      "projects": "Projects",
+      "skills": "Skills",
+      "about": "About",
+      "contact": "Contact",
+      "light": "Light mode",
+      "dark": "Dark mode",
+      "commands": "Command menu"
     },
-    hero: {
-      greeting: 'Hi, I am',
-      name: 'Dzaki Naufal',
-      role: 'Software Engineering Technology Student',
-      bio: 'I design clean web interfaces and build practical computing scripts. Interested in software engineering, programming logic, and system architecture.',
-      status: 'Open for collaboration & projects',
-      timeZoneLabel: 'WIB · UTC+7 (Jakarta, ID)',
-      ctaProjects: 'View Projects',
-      ctaEmail: 'Copy Email',
-      emailCopied: 'Email Copied ✓',
-      ctaGithub: 'GitHub',
+    "hero": {
+      "bio": "I’m a software engineering student. I build web apps and use Python to explore data.",
+      "ctaProjects": "View projects",
+      "ctaEmail": "Copy email",
+      "emailCopied": "Copied"
     },
-    projectsHeader: {
-      kicker: 'Project Collection',
-      title: 'Applied Projects',
-      desc: 'Self-contained programming logic exercises and web interface implementations.',
-      filterAll: 'All',
-      filterPython: 'Python',
-      filterWeb: 'Web',
-      btnDemo: 'View Project',
-      btnSource: 'Source Code',
+    "projectsHeader": {
+      "title": "Selected work",
+      "filterLabel": "Filter projects",
+      "filterAll": "All",
+      "filterPython": "Python",
+      "filterWeb": "Web",
+      "tryTerminal": "Try the terminal",
+      "close": "Close terminal"
     },
-    skills: {
-      kicker: 'Skills & Toolkit',
-      title: 'Skills & Tools',
-      desc: 'Programming languages, web development, and tools I use in software engineering.',
-      statusActive: 'Active',
+    "skills": {
+      "title": "Skills & tools"
     },
-    about: {
-      kicker: 'About Me',
-      quote: 'Passionate about software built with clean logic, sustainable architecture, and technical honesty.',
-      p1: 'I am Dzaki Naufal, a Software Engineering Technology student. This field provides me broad room to explore how software is conceived, architected, and maintained — from foundational logic and data management to intuitive, accessible user interfaces.',
-      p2: 'Day to day, I regularly code in a Linux environment, solve applied computing challenges with Python, and craft clean web interfaces without unnecessary complexity.',
-      p3: 'I enjoy exploring new technologies, understanding how computing systems work under the hood, and collaborating on meaningful software projects.',
+    "about": {
+      "title": "About me",
+      "bio": "I’m studying software engineering in a four-year applied degree program. I work on Linux, build interfaces in React and use Jupyter to test ideas with data. I’m open to collaborating on web and data projects."
     },
-    footer: {
-      copy: '© Dzaki Naufal',
-      emailCopied: 'Copied ✓',
-      backToTop: 'Back to Top ↑',
+    "footer": {
+      "title": "Get in touch",
+      "backToTop": "Back to top ↑"
     },
-    cmd: {
-      placeholder: 'Search command or action...',
-      empty: 'No matching commands found.',
-      copyEmail: 'Copy Email Address',
-      emailCopied: 'Email Successfully Copied! ✓',
-      github: 'Visit GitHub Profile',
-      toggleThemeDark: 'Switch to Crisp Light Mode',
-      toggleThemeLight: 'Switch to Dark Zinc Mode',
-      toggleLang: 'Ganti ke Bahasa Indonesia',
-      gotoProjects: 'Jump to Projects',
-      themeSub: 'Interface theme settings',
-    },
-  },
+    "cmd": {
+      "placeholder": "Search command or action...",
+      "empty": "No matching commands found.",
+      "copyEmail": "Copy Email Address",
+      "emailCopied": "Email Successfully Copied! ✓",
+      "github": "Visit GitHub Profile",
+      "toggleThemeDark": "Dark mode",
+      "toggleThemeLight": "Light mode",
+      "toggleLang": "Ganti ke Bahasa Indonesia",
+      "gotoProjects": "Jump to Projects",
+      "themeSub": "Interface theme settings"
+    }
+  }
 };

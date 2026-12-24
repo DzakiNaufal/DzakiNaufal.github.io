@@ -30,7 +30,7 @@ export default function TechIcon({ name, className = 'tech-svg-icon' }) {
   return (
     <img
       src={iconPath}
-      alt={`${name} icon`}
+      alt=""
       className={`${className} ${extraClass}`.trim()}
       width="18"
       height="18"

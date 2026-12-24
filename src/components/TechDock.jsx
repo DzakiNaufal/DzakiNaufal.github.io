@@ -1,40 +1,21 @@
 import React from 'react';
 import { skillCategories } from '../data/projects';
-import { content } from '../data/content';
 import TechIcon from './TechIcons';
+import { content } from '../data/content';
 
 export default function TechDock({ lang }) {
-  const t = content[lang].skills;
-
   return (
-    <section className="tech-dock-section" id="skills">
-      <div className="dock-header">
-        <span className="kicker">{t.kicker}</span>
-        <h2 className="dock-title">{t.title}</h2>
-        <p className="dock-desc">{t.desc}</p>
-      </div>
-
-      <div className="dock-grid">
-        {skillCategories.map((cat, idx) => (
-          <div key={idx} className="dock-column">
-            <div className="dock-col-head">
-              <span className="dock-cat-icon font-mono" aria-hidden="true">/{cat.tag || `0${idx + 1}`}</span>
-              <span className="dock-cat-name font-mono">{cat.title[lang]}</span>
-            </div>
-
-            <div className="dock-items">
-              {cat.items.map((item) => (
-                <div key={item.name} className="dock-item">
-                  <div className="dock-item-top">
-                    <span className="dock-item-label">
-                      <TechIcon name={item.name} />
-                      <span className="dock-item-name">{item.name}</span>
-                    </span>
-                  </div>
-                  <span className="dock-item-role">{item.role[lang]}</span>
-                </div>
+    <section className="skills" id="skills">
+      <h2>{content[lang].skills.title}</h2>
+      <div className="skill-grid">
+        {skillCategories.map(category => (
+          <div key={category.title.en}>
+            <h3>{category.title[lang]}</h3>
+            <ul>
+              {category.items.map(name => (
+                <li key={name}><TechIcon name={name} />{name}</li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </div>

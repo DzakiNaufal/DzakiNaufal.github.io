@@ -52,205 +52,98 @@ function encryptHill(plaintext) {
   };
 }
 
-export default function InteractiveTerminal() {
-  const initialLogs = [
-    {
-      cmd: 'python3 kriptografi.py -t "TEKNIK"',
-      banner: '=== Program Hill Cipher 2x2 (NumPy Engine) ===',
-      lines: [
-        'Plaintext : TEKNIK (Panjang genap: 6 karakter)',
-        'Matriks K : [[7, 8], [11, 11]] (det=15 mod 26)',
-        'Blok Teks : [TE] [KN] [IK] → Vektor angka mod 26',
-        'Enkripsi  : C = np.dot(K, block) % 26 → [G, E, L, H, R, F]',
-        'Dekripsi  : det_inv = 7 → K_inv = [[25, 22], [1, 23]]',
-      ],
-      result: 'Ciphertext: "JTSTGQ" ➔ Dekripsi: "TEKNIK" (Lossless)',
-    },
-  ];
+const labels = {
+  id: {
+    input: 'Ketik kata', reset: 'Atur ulang terminal', run: 'Jalankan',
+    plain: 'Pesan', blocks: 'Blok', cipher: 'Teks sandi', decoded: 'Dekripsi',
+    singular: 'Uji singular', error: 'Matriks singular. Invers tidak tersedia.',
+    padding: 'Tambahkan X', invalid: 'Gunakan huruf A sampai Z.',
+  },
+  en: {
+    input: 'Enter a word', reset: 'Reset terminal', run: 'Run',
+    plain: 'Plaintext', blocks: 'Blocks', cipher: 'Ciphertext', decoded: 'Decoded',
+    singular: 'Singular', error: 'Singular matrix. No inverse available.',
+    padding: 'Padding X', invalid: 'Use letters A to Z.',
+  },
+};
 
-  const [logs, setLogs] = useState(initialLogs);
+function messageEntry(word) {
+  const padded = word.length % 2 ? word + 'X' : word;
+  return { word, ...encryptHill(padded) };
+}
+
+export default function InteractiveTerminal({ lang }) {
+  const t = labels[lang];
+  const [logs, setLogs] = useState(() => [messageEntry('TEKNIK')]);
   const [customText, setCustomText] = useState('');
+  const [invalid, setInvalid] = useState(false);
   const terminalBodyRef = useRef(null);
 
   useEffect(() => {
-    if (terminalBodyRef.current) {
-      terminalBodyRef.current.scrollTop = terminalBodyRef.current.scrollHeight;
+    const body = terminalBodyRef.current;
+    body.scrollTop = body.scrollHeight;
+  }, [logs, lang]);
+
+  function append(entry) {
+    setInvalid(false);
+    setLogs(previous => [...previous.slice(-2), entry]);
+  }
+
+  function handleCustomSubmit(event) {
+    event.preventDefault();
+    const word = customText.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 14);
+    if (!word) {
+      setInvalid(true);
+      return;
     }
-  }, [logs]);
-
-  const runSimulation = (scenario) => {
-    let newEntry;
-    if (scenario === 'rahasia') {
-      newEntry = {
-        cmd: 'python3 kriptografi.py -t "RAHASIA"',
-        banner: '=== Program Hill Cipher 2x2 (NumPy Engine) ===',
-        lines: [
-          'Plaintext : RAHASIA (7 huruf ganjil → auto-pad "X" → RAHASIAX)',
-          'Matriks K : [[7, 8], [11, 11]] (det=15 mod 26)',
-          'Blok Teks : [RA] [HA] [SI] [AX] → 4 pasang vektor blok',
-          'Dekripsi  : det_inv = 7 → K_inv valid',
-        ],
-        result: 'Ciphertext: "ZUXCSYEF" ➔ Dekripsi: "RAHASIAX"',
-      };
-    } else if (scenario === 'singular') {
-      newEntry = {
-        cmd: 'python3 kriptografi.py --key-check "[[2,4],[1,2]]"',
-        banner: '=== Evaluasi Integritas Matriks Kunci ===',
-        lines: [
-          'Input Matriks K : [[2, 4], [1, 2]]',
-          'Hitung det(K)   : (2*2) - (4*1) = 0',
-          'Validasi Invers : gcd(0, 26) = 26 != 1 (Matriks Singular)',
-        ],
-        result: 'ValueError: Determinan tidak memiliki invers modulo 26!',
-      };
-    } else {
-      newEntry = {
-        cmd: 'python3 kriptografi.py -t "TEKNIK"',
-        banner: '=== Program Hill Cipher 2x2 (NumPy Engine) ===',
-        lines: [
-          'Plaintext : TEKNIK (Panjang genap: 6 karakter)',
-          'Matriks K : [[7, 8], [11, 11]] (det=15 mod 26)',
-          'Blok Teks : [TE] [KN] [IK] → Vektor angka mod 26',
-          'Enkripsi  : C = np.dot(K, block) % 26 → [G, E, L, H, R, F]',
-          'Dekripsi  : det_inv = 7 → K_inv = [[25, 22], [1, 23]]',
-        ],
-        result: 'Ciphertext: "JTSTGQ" ➔ Dekripsi: "TEKNIK" (Lossless)',
-      };
-    }
-
-    setLogs((prev) => [...prev.slice(-2), newEntry]);
-  };
-
-  const handleCustomSubmit = (e) => {
-    e.preventDefault();
-    let sanitized = customText.toUpperCase().replace(/[^A-Z]/g, '');
-    if (!sanitized) return;
-
-    if (sanitized.length > 14) {
-      sanitized = sanitized.slice(0, 14);
-    }
-
-    let padded = sanitized;
-    let hadPadding = false;
-    if (padded.length % 2 !== 0) {
-      padded += 'X';
-      hadPadding = true;
-    }
-
-    const res = encryptHill(padded);
-
-    const newEntry = {
-      cmd: `python3 kriptografi.py -t "${sanitized}"`,
-      banner: '=== Program Hill Cipher 2x2 (NumPy Engine) ===',
-      lines: [
-        `Plaintext : ${sanitized} ${hadPadding ? '(Ganjil → auto-pad "X" → ' + padded + ')' : '(Panjang genap: ' + sanitized.length + ' karakter)'}`,
-        'Matriks K : [[7, 8], [11, 11]] (det=15 mod 26)',
-        `Blok Teks : ${res.blocks} → Vektor numerik mod 26`,
-        `Enkripsi  : C = (K · P) mod 26`,
-      ],
-      result: `Ciphertext: "${res.cipherText}" ➔ Dekripsi: "${res.decryptedText}" (Lossless)`,
-    };
-
-    setLogs((prev) => [...prev.slice(-2), newEntry]);
+    append(messageEntry(word));
     setCustomText('');
-  };
+  }
 
-  const clearTerminal = () => {
-    setLogs(initialLogs);
+  function reset() {
+    setLogs([messageEntry('TEKNIK')]);
     setCustomText('');
-  };
+    setInvalid(false);
+  }
 
   return (
-    <div className="terminal-preview" aria-label="Simulasi Terminal Interaktif">
+    <div className="terminal">
       <div className="terminal-bar">
-        <div className="terminal-bar-left">
-          <span className="terminal-dot red" aria-hidden="true"></span>
-          <span className="terminal-dot yellow" aria-hidden="true"></span>
-          <span className="terminal-dot green" aria-hidden="true"></span>
-          <span className="terminal-title">cli-sandbox · hill-cipher.py</span>
-        </div>
-        <div className="terminal-actions-quick">
-          <button
-            type="button"
-            className="term-quick-btn"
-            onClick={() => runSimulation('teknik')}
-            title="Enkripsi teks TEKNIK"
-          >
-            "TEKNIK"
-          </button>
-          <button
-            type="button"
-            className="term-quick-btn"
-            onClick={() => runSimulation('rahasia')}
-            title="Enkripsi teks ganjil dengan padding X"
-          >
-            Padding "X"
-          </button>
-          <button
-            type="button"
-            className="term-quick-btn"
-            onClick={() => runSimulation('singular')}
-            title="Uji penanganan matriks kunci singular"
-          >
-            Uji Singular
-          </button>
-          <button
-            type="button"
-            className="term-quick-btn term-clear-btn"
-            onClick={clearTerminal}
-            title="Reset Terminal"
-          >
-            ⟲
-          </button>
-        </div>
+        <span className="terminal-dots" aria-hidden="true" />
+        kriptografi.py
+        <button onClick={reset} title={t.reset} aria-label={t.reset}>↺</button>
       </div>
-
-      <div
-        className="terminal-content"
-        ref={terminalBodyRef}
-        role="region"
-        aria-live="polite"
-      >
-        {logs.map((entry, idx) => (
-          <div key={idx} className="terminal-log-block">
-            <div className="term-cmd-line">
-              <span className="term-prompt" aria-hidden="true">$</span>
-              <span className="term-cmd">{entry.cmd}</span>
-            </div>
-            <div className="term-dim">{entry.banner}</div>
-            {entry.lines.map((line, lIdx) => (
-              <div key={lIdx} className="term-input-line">
-                › {line}
-              </div>
-            ))}
-            <div className="term-res">
-              ✔ {entry.result}
-            </div>
+      <div className="presets">
+        <button onClick={() => append(messageEntry('TEKNIK'))}>TEKNIK</button>
+        <button onClick={() => append(messageEntry('RAHASIA'))}>{t.padding}</button>
+        <button onClick={() => append({ singular: true })}>{t.singular}</button>
+      </div>
+      <div className="terminal-log" ref={terminalBodyRef} role="log" tabIndex={0} aria-label="Hill Cipher">
+        {logs.map((entry, index) => entry.singular ? (
+          <div className="entry" key={index}>
+            <p>$ python3 kriptografi.py --key-check</p>
+            <p>[[2, 4], [1, 2]] · det = 0</p>
+            <p className="error">{t.error}</p>
+          </div>
+        ) : (
+          <div className="entry" key={index}>
+            <p>$ python3 kriptografi.py -t "{entry.word}"</p>
+            <p>› {t.plain} · {entry.word}</p>
+            <p>› {t.blocks} · {entry.blocks}</p>
+            <p>› {t.cipher} · {entry.cipherText}</p>
+            <p className="success">✓ {t.decoded} · {entry.decryptedText}</p>
           </div>
         ))}
-
-        {/* Interactive CLI Input Line */}
-        <form onSubmit={handleCustomSubmit} className="term-active-line">
-          <span className="term-prompt" aria-hidden="true">$</span>
-          <span className="term-cmd-prefix">python3 kriptografi.py -t</span>
-          <input
-            type="text"
-            className="term-cli-input"
-            value={customText}
-            onChange={(e) => setCustomText(e.target.value)}
-            placeholder="ketik kata (contoh: KODERAHASIA)..."
-            maxLength={14}
-            aria-label="Ketik teks untuk dienkripsi"
-          />
-          <button
-            type="submit"
-            className="term-run-btn"
-            title="Tekan Enter untuk mengenkripsi"
-          >
-            ↵
-          </button>
-        </form>
       </div>
+      <form onSubmit={handleCustomSubmit}>
+        <span aria-hidden="true">$</span>
+        <input value={customText} onChange={event => {
+          setCustomText(event.target.value);
+          setInvalid(false);
+        }} maxLength={14} placeholder={t.input} aria-label={t.input} aria-invalid={invalid} />
+        <button type="submit" aria-label={t.run} title={t.run}>↵</button>
+      </form>
+      {invalid && <p className="error" role="alert">{t.invalid}</p>}
     </div>
   );
 }

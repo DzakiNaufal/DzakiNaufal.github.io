@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
-import ProjectStudio from './components/ProjectStudio';
 import ProjectStream from './components/ProjectStream';
 import TechDock from './components/TechDock';
 import AboutSection from './components/AboutSection';
@@ -11,7 +10,7 @@ import { projects } from './data/projects';
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
-    return document.documentElement.dataset.theme || 'dark';
+    return document.documentElement.dataset.theme || 'light';
   });
 
   const [lang, setLang] = useState(() => {
@@ -26,7 +25,6 @@ export default function App() {
   });
 
   const [isCmdOpen, setIsCmdOpen] = useState(false);
-  const [filter, setFilter] = useState('all');
 
   const applyTheme = useCallback((nextTheme) => {
     setTheme(nextTheme);
@@ -35,7 +33,7 @@ export default function App() {
       localStorage.setItem('dzakk-p2-theme', nextTheme);
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
-        meta.setAttribute('content', nextTheme === 'dark' ? '#09090b' : '#fafafa');
+        meta.setAttribute('content', nextTheme === 'dark' ? '#191916' : '#faf8f1');
       }
     } catch (e) {}
   }, []);
@@ -62,41 +60,17 @@ export default function App() {
   // Global keyboard shortcut for Command Palette (K or Cmd+K / Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (document.querySelector('dialog[open]') && !isCmdOpen) return;
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
 
-      if ((e.key === 'k' || e.key === 'K') && !e.metaKey && !e.ctrlKey) {
-        e.preventDefault();
-        setIsCmdOpen((prev) => !prev);
-      } else if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
-        e.preventDefault();
-        setIsCmdOpen((prev) => !prev);
-      }
+      if (e.altKey || e.repeat || e.key.toLowerCase() !== 'k') return;
+      e.preventDefault();
+      setIsCmdOpen(prev => !prev);
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  const featuredProject = useMemo(() => {
-    return projects.find((p) => p.featured) || projects[0];
-  }, []);
-
-  const secondaryProjects = useMemo(() => {
-    return projects.filter((p) => !p.featured);
-  }, []);
-
-  const filteredStream = useMemo(() => {
-    if (filter === 'all') return secondaryProjects;
-    return secondaryProjects.filter((p) => p.type === filter);
-  }, [filter, secondaryProjects]);
-
-  const filterCounts = useMemo(() => {
-    return {
-      all: secondaryProjects.length,
-      python: secondaryProjects.filter((p) => p.type === 'python').length,
-      web: secondaryProjects.filter((p) => p.type === 'web').length,
-    };
-  }, [secondaryProjects]);
+  }, [isCmdOpen]);
 
   return (
     <div className="app-shell">
@@ -109,25 +83,9 @@ export default function App() {
       />
 
       <main className="container" id="main">
-        {/* 1. Open Canvas Hero with Integrated Live Clock & Status Strip */}
         <HeroSection lang={lang} />
-
-        {/* 2. Studio Application Window: Featured Project with Interactive Terminal */}
-        <ProjectStudio project={featuredProject} lang={lang} />
-
-        {/* 3. Asymmetrical Project Stream with Category Filtering */}
-        <ProjectStream
-          projects={filteredStream}
-          filter={filter}
-          onFilterChange={setFilter}
-          filterCounts={filterCounts}
-          lang={lang}
-        />
-
-        {/* 4. Categorized Developer Tool Dock: Purely Dzaki's Skills */}
+        <ProjectStream projects={projects} lang={lang} />
         <TechDock lang={lang} />
-
-        {/* 5. Editorial Split-Column Narrative: Real Human Story of a D4 TRPL Student */}
         <AboutSection lang={lang} />
       </main>
 

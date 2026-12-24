@@ -1,91 +1,54 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { content } from '../data/content';
+import ProjectStudio from './ProjectStudio';
 
-export default function ProjectStream({ projects, filter, onFilterChange, filterCounts, lang }) {
-  const t = content[lang].projectsHeader;
+function ProjectTitle({ project, lang }) {
+  const title = project.title[lang];
+  if (!project.sourceUrl) return <h3>{title}</h3>;
 
   return (
-    <section className="project-stream-section">
-      <div className="stream-header">
-        <div className="stream-header-text">
-          <span className="kicker">{t.kicker}</span>
-          <h2 className="stream-section-title">{t.title}</h2>
-          <p className="stream-section-desc">{t.desc}</p>
-        </div>
+    <h3>
+      <a href={project.sourceUrl} target="_blank" rel="noreferrer">
+        {title} <span className="sr-only">GitHub</span>
+        <span className="outbound" aria-hidden="true">↗</span>
+      </a>
+    </h3>
+  );
+}
 
-        <div className="stream-filters" role="tablist" aria-label="Saring kategori proyek">
-          <button
-            type="button"
-            className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
-            onClick={() => onFilterChange('all')}
-            role="tab"
-            aria-selected={filter === 'all'}
-          >
-            {t.filterAll} ({filterCounts.all})
-          </button>
-          <button
-            type="button"
-            className={`filter-btn ${filter === 'python' ? 'active' : ''}`}
-            onClick={() => onFilterChange('python')}
-            role="tab"
-            aria-selected={filter === 'python'}
-          >
-            {t.filterPython} ({filterCounts.python})
-          </button>
-          <button
-            type="button"
-            className={`filter-btn ${filter === 'web' ? 'active' : ''}`}
-            onClick={() => onFilterChange('web')}
-            role="tab"
-            aria-selected={filter === 'web'}
-          >
-            {t.filterWeb} ({filterCounts.web})
-          </button>
+export default function ProjectStream({ projects, lang }) {
+  const [filter, setFilter] = useState('all');
+  const t = content[lang].projectsHeader;
+  const filters = { all: t.filterAll, python: t.filterPython, web: t.filterWeb };
+
+  return (
+    <section id="projects" className="projects">
+      <div className="section-header">
+        <h2>{t.title}</h2>
+        <div className="filters" role="group" aria-label={t.filterLabel}>
+          {Object.entries(filters).map(([type, label]) => (
+            <button key={type} aria-pressed={filter === type} onClick={() => setFilter(type)}>
+              {label}
+            </button>
+          ))}
         </div>
       </div>
-
-      <div className="stream-list">
-        {projects.map((proj) => (
-          <article key={proj.id} className="stream-card">
-            <div className="stream-card-meta">
-              <span className="stream-num font-mono">{proj.id}</span>
-              <span className="kicker">{proj.category[lang]}</span>
-            </div>
-
-            <div className="stream-card-body">
-              <h3 className="stream-card-title">{proj.title[lang]}</h3>
-              <p className="stream-card-desc">{proj.description[lang]}</p>
-
-              <div className="stream-card-tags">
-                {proj.tags.map((tag) => (
-                  <span key={tag} className="badge badge-blue">
-                    {tag}
-                  </span>
-                ))}
+      <div className={filter === 'all' ? 'project-list' : 'project-list filtered'}>
+        {projects.map(project => (
+          <article
+            className={project.cover ? 'showcase' : 'project-row'}
+            hidden={filter !== 'all' && project.type !== filter}
+            key={project.id}
+          >
+            {project.cover && (
+              <div className="cover">
+                <img src={project.cover} width="1536" height="1024" alt="" loading="lazy" />
               </div>
-            </div>
-
-            <div className="stream-card-actions">
-              <a
-                href={proj.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ghost"
-              >
-                {t.btnDemo} <span aria-hidden="true">→</span>
-              </a>
-              {proj.sourceUrl && (
-                <a
-                  href={proj.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-ghost"
-                  title="Lihat berkas sumber di GitHub"
-                >
-                  {t.btnSource} <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
+            )}
+            <ProjectTitle project={project} lang={lang} />
+            <p className="tools">{project.tags.join(' / ')}</p>
+            <p>{project.description[lang]}</p>
+            {project.terminal && <ProjectStudio lang={lang} />}
           </article>
         ))}
       </div>

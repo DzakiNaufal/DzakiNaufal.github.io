@@ -7,33 +7,28 @@ export default function CommandPalette({ isOpen, onClose, theme, onToggleTheme, 
   const inputRef = useRef(null);
   const t = content[lang].cmd;
 
-  useEffect(() => {
-    if (isOpen) {
-      setQuery('');
-      setCopied(false);
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
-  }, [isOpen]);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    setQuery('');
+    setCopied(false);
+    dialog.showModal();
+    inputRef.current.focus();
+    return () => dialog.close();
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('dzakinaufal976@gmail.com');
-    setCopied(true);
-    setTimeout(() => {
-      setCopied(false);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('dzakinaufal976@gmail.com');
+      setCopied(true);
+    } catch {
       onClose();
-    }, 1200);
+      window.location.hash = 'contact';
+    }
   };
 
   const commands = [
@@ -56,7 +51,7 @@ export default function CommandPalette({ isOpen, onClose, theme, onToggleTheme, 
     },
     {
       id: 'toggle-lang',
-      icon: '🌐',
+      icon: '文',
       title: t.toggleLang,
       subtitle: lang === 'id' ? 'Aktif: Bahasa Indonesia' : 'Active: English',
       action: () => {
@@ -67,7 +62,7 @@ export default function CommandPalette({ isOpen, onClose, theme, onToggleTheme, 
     {
       id: 'toggle-theme',
       icon: theme === 'dark' ? '☼' : '☾',
-      title: theme === 'dark' ? t.toggleThemeDark : t.toggleThemeLight,
+      title: theme === 'dark' ? t.toggleThemeLight : t.toggleThemeDark,
       subtitle: t.themeSub,
       action: () => {
         onToggleTheme();
@@ -78,9 +73,9 @@ export default function CommandPalette({ isOpen, onClose, theme, onToggleTheme, 
       id: 'goto-projects',
       icon: '↘',
       title: t.gotoProjects,
-      subtitle: 'Kalkulator, Cek Bilangan, Tabel HTML',
+      subtitle: 'Hill Cipher, Python, Web',
       action: () => {
-        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('projects')?.scrollIntoView();
         onClose();
       },
     },
@@ -91,14 +86,10 @@ export default function CommandPalette({ isOpen, onClose, theme, onToggleTheme, 
   );
 
   return (
-    <div className="cmd-backdrop" onClick={onClose}>
-      <div
-        className="cmd-dialog"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menu Perintah Cepat"
-      >
+    <dialog className="cmd-dialog" ref={dialogRef} onCancel={onClose}
+      onClick={event => { if (event.target === event.currentTarget) onClose(); }}
+      aria-label={content[lang].nav.commands}>
+      <div>
         <div className="cmd-search-bar">
           <span className="cmd-search-icon" aria-hidden="true">⌘</span>
           <input
@@ -106,10 +97,14 @@ export default function CommandPalette({ isOpen, onClose, theme, onToggleTheme, 
             type="text"
             className="cmd-input"
             placeholder={t.placeholder}
+            aria-label={t.placeholder}
+            onKeyDown={event => {
+              if (event.key === 'Enter') filtered[0]?.action();
+            }}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <span className="kbd">ESC</span>
+          <button className="kbd" onClick={onClose}>ESC</button>
         </div>
 
         <ul className="cmd-list">
@@ -134,6 +129,6 @@ export default function CommandPalette({ isOpen, onClose, theme, onToggleTheme, 
           )}
         </ul>
       </div>
-    </div>
+    </dialog>
   );
 }
