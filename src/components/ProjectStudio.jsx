@@ -1,23 +1,31 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import InteractiveTerminal from './InteractiveTerminal';
 import { content } from '../data/content';
 
-export default function ProjectStudio({ project, lang, hidden }) {
+export default function ProjectStudio({ lang }) {
+  const dialog = useRef(null);
   const t = content[lang].projectsHeader;
   return (
-    <article className="featured" hidden={hidden}>
-      <div className="featured-copy">
-        <p className="featured-label"><span aria-hidden="true">☆</span> {t.featured}</p>
-        <h3>{project.title[lang]}</h3>
-        <p>{project.description[lang]}</p>
-        <div className="tags">
-          {project.tags.map(tag => <span key={tag}>{tag}</span>)}
+    <>
+      <button className="launch" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+        {t.tryTerminal} <span aria-hidden="true">↗</span>
+      </button>
+      <dialog
+        ref={dialog}
+        className="studio"
+        aria-labelledby="terminal-title"
+        onClick={event => {
+          if (event.target === event.currentTarget) dialog.current.close();
+        }}
+      >
+        <div>
+          <div className="studio-heading">
+            <h3 id="terminal-title">Hill Cipher</h3>
+            <button aria-label={t.close} onClick={() => dialog.current.close()}>×</button>
+          </div>
+          <InteractiveTerminal lang={lang} />
         </div>
-        <a href={project.sourceUrl} target="_blank" rel="noreferrer">
-          {t.btnSource} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <InteractiveTerminal lang={lang} />
-    </article>
+      </dialog>
+    </>
   );
 }

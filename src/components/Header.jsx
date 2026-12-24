@@ -1,5 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { content } from '../data/content';
+
+const jakartaTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit',
+});
+
+function LocalTime() {
+  const [time, setTime] = useState(() => jakartaTime.format());
+  useEffect(() => {
+    const interval = setInterval(() => setTime(jakartaTime.format()), 10000);
+    return () => clearInterval(interval);
+  }, []);
+  return <span className="local-time">Jakarta, ID &nbsp;/&nbsp; {time} WIB</span>;
+}
 
 export default function Header({ theme, onToggleTheme, lang, onToggleLang, onOpenCommandPalette }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -14,15 +27,13 @@ export default function Header({ theme, onToggleTheme, lang, onToggleLang, onOpe
       if (event.key === 'Escape') setIsMobileMenuOpen(false);
     }}>
       <div className="container header-inner">
-        {/* Brand */}
-        <a href="#top" className="brand" onClick={handleNavClick} aria-label="Dzaki Naufal">
-          <svg width="32" height="26" viewBox="0 0 32 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true">
-            <path d="M9 4 1.5 12 9 20M23 4l7.5 8-7.5 8M19 2l-6 20" />
-          </svg>
-          <span className="brand-title">Dzaki Naufal</span>
-        </a>
+        <div className="identity">
+          <a href="#top" className="brand" onClick={handleNavClick} aria-label="Dzaki Naufal">
+            dn<span>.</span>
+          </a>
+          <LocalTime />
+        </div>
 
-        {/* Desktop Direct Navigation */}
         <nav className="site-nav" aria-label={lang === 'id' ? 'Navigasi utama' : 'Main navigation'}>
           <a href="#projects" className="nav-link" onClick={handleNavClick}>
             {t.projects}
@@ -43,7 +54,7 @@ export default function Header({ theme, onToggleTheme, lang, onToggleLang, onOpe
           {/* Language Switcher */}
           <button
             type="button"
-            className="lang-btn font-mono"
+            className="lang-btn"
             onClick={onToggleLang}
             aria-label={lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}
             title={lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}
@@ -83,7 +94,7 @@ export default function Header({ theme, onToggleTheme, lang, onToggleLang, onOpe
             title={t.commands + " (K)"}
           >
             <span className="cmd-icon">⌘</span>
-              <span className="kbd">K</span>
+            <span className="kbd">K</span>
           </button>
 
           {/* Mobile Hamburger Button */}

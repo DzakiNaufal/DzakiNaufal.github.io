@@ -2,26 +2,61 @@ export const projects = [
   {
     "id": "01",
     "type": "python",
-    "featured": true,
     "title": {
       "id": "Hill Cipher",
       "en": "Hill Cipher"
     },
     "description": {
-      "id": "Terminal Python interaktif yang memperlihatkan perubahan pesan saat dienkripsi dengan Hill Cipher.",
-      "en": "An interactive Python terminal that shows how a message changes as it passes through a Hill cipher."
+      "id": "Ketik satu kata dan lihat bagaimana Hill Cipher menyandikan tiap pasangan huruf.",
+      "en": "Type a word to see how a Hill cipher turns pairs of letters into a coded message."
     },
     "tags": [
       "Python",
       "NumPy"
     ],
-    "sourceUrl": "https://github.com/DzakiNaufal/Kriptografi"
+    "sourceUrl": "https://github.com/DzakiNaufal/Kriptografi",
+    "cover": "/typewriter.webp",
+    "terminal": true
+  },
+  {
+    "id": "03",
+    "type": "web",
+    "title": {
+      "id": "Cek Cuaca",
+      "en": "Weather Check"
+    },
+    "description": {
+      "id": "Cari nama kota untuk melihat suhu dan kondisi cuaca terkini dari OpenWeather.",
+      "en": "Search for a city to see its temperature and current weather from OpenWeather."
+    },
+    "tags": [
+      "JavaScript",
+      "OpenWeather"
+    ],
+    "sourceUrl": "https://github.com/DzakiNaufal/Weather-check",
+    "cover": "/clouds.webp"
+  },
+  {
+    "id": "05",
+    "type": "web",
+    "title": {
+      "id": "Konverter Mata Uang",
+      "en": "Currency Converter"
+    },
+    "description": {
+      "id": "Konversi nominal antara rupiah, dolar AS, euro, yen, dan pound sterling.",
+      "en": "Convert between five currencies, including the Indonesian rupiah."
+    },
+    "tags": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "sourceUrl": "https://github.com/DzakiNaufal/Money-converter"
   },
   {
     "id": "02",
     "type": "python",
-    "featured": false,
-    "icon": "clinical",
     "title": {
       "id": "Sistem Pakar Klinis",
       "en": "Clinical Expert System"
@@ -33,33 +68,11 @@ export const projects = [
     "tags": [
       "Python",
       "Flask"
-    ],
-    "sourceUrl": "https://github.com/DzakiNaufal/Sistem_Pakar_Fuzzy"
-  },
-  {
-    "id": "03",
-    "type": "web",
-    "featured": false,
-    "icon": "weather",
-    "title": {
-      "id": "Dasbor Cuaca",
-      "en": "Weather Check Dashboard"
-    },
-    "description": {
-      "id": "Menampilkan kondisi cuaca terkini di berbagai kota lewat API OpenWeather.",
-      "en": "Shows current conditions in cities worldwide using the OpenWeather API."
-    },
-    "tags": [
-      "JavaScript",
-      "REST API"
-    ],
-    "sourceUrl": "https://github.com/DzakiNaufal/Weather-check"
+    ]
   },
   {
     "id": "04",
     "type": "python",
-    "featured": false,
-    "icon": "forecast",
     "title": {
       "id": "Peramalan Deret Waktu",
       "en": "Time-Series Forecasting"
@@ -72,28 +85,7 @@ export const projects = [
       "Python",
       "Pandas",
       "Jupyter"
-    ],
-    "sourceUrl": "https://github.com/DzakiNaufal/Forcasting"
-  },
-  {
-    "id": "05",
-    "type": "web",
-    "featured": false,
-    "icon": "currency",
-    "title": {
-      "id": "Konverter Mata Uang",
-      "en": "Currency Converter"
-    },
-    "description": {
-      "id": "Mengonversi nilai antar mata uang dan memeriksa masukan angka.",
-      "en": "Converts amounts between currencies and checks for invalid input."
-    },
-    "tags": [
-      "JavaScript",
-      "HTML",
-      "CSS"
-    ],
-    "sourceUrl": "https://github.com/DzakiNaufal/Money-converter"
+    ]
   }
 ];
 

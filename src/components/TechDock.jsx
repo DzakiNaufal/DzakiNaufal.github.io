@@ -1,7 +1,7 @@
 import React from 'react';
 import { skillCategories } from '../data/projects';
-import { content } from '../data/content';
 import TechIcon from './TechIcons';
+import { content } from '../data/content';
 
 export default function TechDock({ lang }) {
   return (

@@ -10,7 +10,7 @@ import { projects } from './data/projects';
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
-    return document.documentElement.dataset.theme || 'dark';
+    return document.documentElement.dataset.theme || 'light';
   });
 
   const [lang, setLang] = useState(() => {
@@ -33,7 +33,7 @@ export default function App() {
       localStorage.setItem('dzakk-p2-theme', nextTheme);
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
-        meta.setAttribute('content', nextTheme === 'dark' ? '#0b0b10' : '#f8f8fc');
+        meta.setAttribute('content', nextTheme === 'dark' ? '#191916' : '#faf8f1');
       }
     } catch (e) {}
   }, []);
@@ -60,6 +60,7 @@ export default function App() {
   // Global keyboard shortcut for Command Palette (K or Cmd+K / Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (document.querySelector('dialog[open]') && !isCmdOpen) return;
       if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
 
       if (e.altKey || e.repeat || e.key.toLowerCase() !== 'k') return;
@@ -69,7 +70,7 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [isCmdOpen]);
 
   return (
     <div className="app-shell">

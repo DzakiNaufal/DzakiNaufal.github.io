@@ -1,10 +1,10 @@
 * { box-sizing: border-box; }
-html { scroll-padding-top: 72px; }
+html { scroll-padding-top: 78px; }
 body, h1, h2, h3, p, ul { margin: 0; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  font: 16px/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 [hidden] { display: none !important; }
@@ -21,7 +21,7 @@ button { cursor: pointer; }
 button, a { transition: color .18s, background .18s, border-color .18s; }
 button:hover, a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-::selection { background: var(--accent); color: var(--accent-ink); }
+::selection { background: var(--accent); color: var(--bg); }
 .sr-only {
   position: absolute;
   width: 1px;
@@ -29,9 +29,16 @@ button:hover, a:hover { color: var(--accent); }
   clip-path: inset(50%);
   overflow: hidden;
 }
-.container { width: min(1120px, 88%); margin-inline: auto; }
-h1, h2, h3 { line-height: 1.15; letter-spacing: -.04em; }
-h2 { font-size: clamp(1.85rem, 3vw, 2.25rem); }
+.container { width: min(1184px, 88%); margin-inline: auto; }
+h1, h2, h3 {
+  font: 400 1em/1.12 var(--serif);
+  letter-spacing: -.04em;
+}
+h2 { font-size: clamp(36px, 4.1vw, 56px); }
+main section:not(.hero), footer {
+  border-top: 1px solid var(--ink);
+  padding-block: clamp(26px, 2.6vw, 40px) clamp(36px, 4vw, 64px);
+}
 p { color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

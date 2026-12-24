@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dzaki Naufal — Software Engineer</title>
     <meta name="description" content="Portofolio rekayasa perangkat lunak, pemrograman Python, dan eksplorasi antarmuka modern." />
-    <meta name="theme-color" content="#0b0b10" />
+    <meta name="theme-color" content="#faf8f1" />
     <script>
       (function() {
         try {
           var saved = localStorage.getItem('dzakk-p2-theme');
-          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var theme = saved === 'dark' ? 'dark' : 'light';
           document.documentElement.dataset.theme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0b10' : '#f8f8fc');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#191916' : '#faf8f1');
         } catch (e) {}
       })();
     </script>

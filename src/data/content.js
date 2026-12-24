@@ -10,28 +10,26 @@ export const content = {
       "commands": "Menu perintah"
     },
     "hero": {
-      "name": "Dzaki Naufal",
-      "status": "Terbuka untuk kolaborasi",
-      "bio": "Mahasiswa D4 TRPL di Jakarta. Saya membuat aplikasi web dan skrip Python untuk mengolah data.",
+      "bio": "Saya mahasiswa D4 TRPL di Jakarta. Saya membuat aplikasi web dan mengolah data dengan Python.",
       "ctaProjects": "Lihat proyek",
       "ctaEmail": "Salin email",
       "emailCopied": "Tersalin"
     },
     "projectsHeader": {
       "title": "Proyek pilihan",
-      "featured": "Proyek unggulan",
       "filterLabel": "Saring proyek",
       "filterAll": "Semua",
       "filterPython": "Python",
       "filterWeb": "Web",
-      "btnSource": "Lihat kode"
+      "tryTerminal": "Coba terminal",
+      "close": "Tutup terminal"
     },
     "skills": {
       "title": "Keahlian & alat kerja"
     },
     "about": {
       "title": "Tentang saya",
-      "bio": "Saya Dzaki, mahasiswa D4 Teknologi Rekayasa Perangkat Lunak. Di Linux, saya menulis skrip Python untuk mengolah data dan membuat antarmuka dengan React. Saya senang berkolaborasi dalam proyek web dan komputasi."
+      "bio": "Saya belajar Teknologi Rekayasa Perangkat Lunak di program D4. Di Linux, saya menggunakan React untuk membuat antarmuka dan Jupyter untuk menguji ide dengan data. Saya terbuka untuk kolaborasi di bidang web dan analisis data."
     },
     "footer": {
       "title": "Hubungi saya",
@@ -61,28 +59,26 @@ export const content = {
       "commands": "Command menu"
     },
     "hero": {
-      "name": "Dzaki Naufal",
-      "status": "Available for collaboration",
-      "bio": "Software engineering student in Jakarta. I build web apps and write Python scripts for data analysis.",
+      "bio": "I’m a software engineering student in Jakarta. I build web apps and use Python to explore data.",
       "ctaProjects": "View projects",
       "ctaEmail": "Copy email",
       "emailCopied": "Copied"
     },
     "projectsHeader": {
-      "title": "Selected projects",
-      "featured": "Featured project",
+      "title": "Selected work",
       "filterLabel": "Filter projects",
       "filterAll": "All",
       "filterPython": "Python",
       "filterWeb": "Web",
-      "btnSource": "View source"
+      "tryTerminal": "Try the terminal",
+      "close": "Close terminal"
     },
     "skills": {
       "title": "Skills & tools"
     },
     "about": {
       "title": "About me",
-      "bio": "I’m Dzaki, a software engineering student in Jakarta. I work on Linux, write Python scripts for data analysis and build interfaces with React. I’m open to collaborating on web and computing projects."
+      "bio": "I’m studying software engineering in a four-year applied degree program. I work on Linux, build interfaces in React and use Jupyter to test ideas with data. I’m open to collaborating on web and data projects."
     },
     "footer": {
       "title": "Get in touch",
