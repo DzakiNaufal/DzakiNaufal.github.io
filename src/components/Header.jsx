@@ -1,18 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { content } from '../data/content';
-
-const jakartaTime = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit',
-});
-
-function LocalTime() {
-  const [time, setTime] = useState(() => jakartaTime.format());
-  useEffect(() => {
-    const interval = setInterval(() => setTime(jakartaTime.format()), 10000);
-    return () => clearInterval(interval);
-  }, []);
-  return <span className="local-time">Jakarta, ID &nbsp;/&nbsp; {time} WIB</span>;
-}
 
 export default function Header({ theme, onToggleTheme, lang, onToggleLang, onOpenCommandPalette }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -27,12 +14,9 @@ export default function Header({ theme, onToggleTheme, lang, onToggleLang, onOpe
       if (event.key === 'Escape') setIsMobileMenuOpen(false);
     }}>
       <div className="container header-inner">
-        <div className="identity">
-          <a href="#top" className="brand" onClick={handleNavClick} aria-label="Dzaki Naufal">
-            <img src="/avatar.jpg" alt="" width="40" height="40" />
-          </a>
-          <LocalTime />
-        </div>
+        <a href="#top" className="brand" onClick={handleNavClick} aria-label="Dzaki Naufal">
+          <img src="/avatar.jpg" alt="" width="40" height="40" />
+        </a>
 
         <nav className="site-nav" aria-label={lang === 'id' ? 'Navigasi utama' : 'Main navigation'}>
           <a href="#projects" className="nav-link" onClick={handleNavClick}>

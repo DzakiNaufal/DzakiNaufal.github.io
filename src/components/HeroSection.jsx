@@ -17,8 +17,8 @@ export default function HeroSection({ lang }) {
 
   return (
     <section className="hero" id="top">
+      <h1>Dzaki <em>Naufal<span aria-hidden="true">.</span></em></h1>
       <div className="hero-copy">
-        <h1>Dzaki <em>Naufal<span aria-hidden="true">.</span></em></h1>
         <p className="bio">{t.bio}</p>
         <div className="hero-actions">
           <a className="primary" href="#projects">{t.ctaProjects} <span aria-hidden="true">↓</span></a>
@@ -30,7 +30,6 @@ export default function HeroSection({ lang }) {
           </button>
         </div>
       </div>
-      <img className="skyline" src="/jakarta.webp" width="1536" height="1024" alt="" fetchPriority="high" />
     </section>
   );
 }

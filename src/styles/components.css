@@ -12,20 +12,19 @@
   align-items: center;
   border-bottom: 1px solid;
 }
-.identity, .site-nav, .header-actions, .cmd-trigger, .hero-actions,
+.site-nav, .header-actions, .cmd-trigger, .hero-actions,
 .section-header, .filters, .footer-links, .studio-heading {
   display: flex;
   align-items: center;
 }
-.identity { gap: 32px; }
 .brand {
+  justify-self: start;
   display: grid;
   align-items: center;
   min-height: 44px;
 }
 .brand img { border-radius: 6px; }
 h1 span { color: var(--vermilion); }
-.local-time { color: var(--muted); font: 13px var(--mono); }
 .site-nav { gap: clamp(22px, 3vw, 46px); }
 .site-nav, .hero-actions, .filters { font-weight: 500; }
 .header-actions { justify-self: end; gap: 8px; }
@@ -39,15 +38,14 @@ h1 span { color: var(--vermilion); }
 /* Introduction */
 .hero {
   display: grid;
-  grid-template-columns: 42% 54%;
+  grid-template-columns: 1fr 1fr;
   justify-content: space-between;
   align-items: center;
   padding-block: clamp(40px, 4vw, 62px);
-  isolation: isolate;
-  background: var(--bg);
+  column-gap: 34px;
 }
 h1 {
-  font-size: clamp(90px, 9.6vw, 136px);
+  font-size: clamp(96px, 11vw, 148px);
   line-height: .84;
   letter-spacing: -.05em;
   margin-left: -.035em;
@@ -55,11 +53,11 @@ h1 {
 h1 em { display: block; }
 h1 span { margin-left: -.025em; font-style: normal; }
 .bio {
-  margin: 32px 0;
-  font-size: clamp(18px, 1.5vw, 21px);
+  margin: 0 0 28px;
+  font-size: clamp(18px, 1.9vw, 25px);
   line-height: 1.5;
   max-width: 46ch;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .hero-actions { gap: clamp(18px, 2.3vw, 36px); }
 .hero-actions > * { padding-block: 12px; }
@@ -71,11 +69,6 @@ h1 span { margin-left: -.025em; font-style: normal; }
 }
 .primary span { margin-left: 10px; }
 .primary:hover { color: var(--bg); background: var(--accent); }
-.skyline { width: 100%; height: auto; mix-blend-mode: multiply; filter: contrast(1.04); }
-[data-theme="dark"] .skyline {
-  mix-blend-mode: screen;
-  filter: contrast(1.04) invert(1) hue-rotate(180deg);
-}
 
 /* Project index */
 .section-header, .footer-links, .studio-heading { justify-content: space-between; }
@@ -233,31 +226,14 @@ input::placeholder { color: var(--muted); opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .cover img { transition: transform .55s cubic-bezier(.2,.7,.3,1); }
   .showcase:has(h3 a:is(:hover, :focus-visible)) img { transform: scale(1.035); }
-  @keyframes print-in {
-    from { opacity: .15; transform: translateY(8px); }
-  }
-  .skyline { animation: print-in .6s ease-out; }
-  @supports (animation-timeline: scroll()) {
-    @media (min-width: 821px) {
-      @keyframes city-scroll { to { transform: translateY(24px); } }
-      .skyline {
-        animation: city-scroll linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0px 500px;
-      }
-    }
-  }
 }
 @media (max-width: 1060px) {
-  .identity { gap: 18px; }
-  .local-time { font-size: 11px; }
-  .hero { grid-template-columns: 45% 52%; }
+  .hero { grid-template-columns: 43% 1fr; }
   .hero-actions { font-size: 15px; gap: 18px; }
   .primary { padding-inline: 15px; }
   .skills, .about { grid-template-columns: 33% 1fr; }
 }
 @media (max-width: 930px) {
-  .local-time { display: none; }
   .hero-actions { gap: 14px; }
   .primary span { margin-left: 4px; }
   .project-row { grid-template-columns: 1fr 1.2fr; gap: 10px 24px; }
@@ -280,16 +256,17 @@ input::placeholder { color: var(--muted); opacity: 1; }
     padding: 12px 6%;
   }
   .mobile-nav-item { display: block; padding: 12px 0; }
-  .hero { grid-template-columns: 49% 49%; }
+  .hero { column-gap: 22px; }
   h1 { font-size: 82px; }
   .hero-actions { flex-wrap: wrap; font-size: 14px; }
-  .bio { font-size: 17px; margin: 24px 0; }
+  .bio { font-size: 17px; margin: 0 0 22px; }
   .project-list { column-gap: 22px; }
   .skills, .about { grid-template-columns: 1fr; }
 }
 @media (max-width: 730px) {
-  .hero { grid-template-columns: 1fr; padding-block: 32px; gap: 24px; }
+  .hero { grid-template-columns: 1fr; padding-block: 32px; gap: 30px; }
   h1 { font-size: clamp(78px, 19vw, 106px); }
+  .bio { text-wrap: pretty; }
   .hero-actions { gap: clamp(13px, 4.5vw, 32px); font-size: 15px; }
   .section-header { flex-direction: column; align-items: start; gap: 10px; margin-bottom: 20px; }
   .project-list, .project-row { grid-template-columns: 1fr; }

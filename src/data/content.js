@@ -10,7 +10,7 @@ export const content = {
       "commands": "Menu perintah"
     },
     "hero": {
-      "bio": "Saya mahasiswa D4 TRPL di Jakarta. Saya membuat aplikasi web dan mengolah data dengan Python.",
+      "bio": "Saya mahasiswa D4 TRPL. Saya membuat aplikasi web dan mengolah data dengan Python.",
       "ctaProjects": "Lihat proyek",
       "ctaEmail": "Salin email",
       "emailCopied": "Tersalin"
@@ -59,7 +59,7 @@ export const content = {
       "commands": "Command menu"
     },
     "hero": {
-      "bio": "I’m a software engineering student in Jakarta. I build web apps and use Python to explore data.",
+      "bio": "I’m a software engineering student. I build web apps and use Python to explore data.",
       "ctaProjects": "View projects",
       "ctaEmail": "Copy email",
       "emailCopied": "Copied"
