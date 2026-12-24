@@ -29,7 +29,7 @@ export default function Header({ theme, onToggleTheme, lang, onToggleLang, onOpe
       <div className="container header-inner">
         <div className="identity">
           <a href="#top" className="brand" onClick={handleNavClick} aria-label="Dzaki Naufal">
-            dn<span>.</span>
+            <img src="/avatar.jpg" alt="" width="40" height="40" />
           </a>
           <LocalTime />
         </div>

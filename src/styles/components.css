@@ -19,11 +19,12 @@
 }
 .identity { gap: 32px; }
 .brand {
-  font: bold italic 44px/1 var(--serif);
-  letter-spacing: -.08em;
-  padding-bottom: 6px;
+  display: grid;
+  align-items: center;
+  min-height: 44px;
 }
-.brand span, h1 span { color: var(--vermilion); }
+.brand img { border-radius: 6px; }
+h1 span { color: var(--vermilion); }
 .local-time { color: var(--muted); font: 13px var(--mono); }
 .site-nav { gap: clamp(22px, 3vw, 46px); }
 .site-nav, .hero-actions, .filters { font-weight: 500; }
