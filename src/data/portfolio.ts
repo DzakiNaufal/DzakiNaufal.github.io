@@ -24,8 +24,8 @@ export const profil = {
       en: "I study at Politeknik Negeri Padang, in the four-year applied degree in Software Engineering Technology. The part I enjoy most is getting the data and its structure right before a line of code is written: which entities exist, who owns what, and which keys connect them.",
     },
     {
-      id: "Saya lebih suka diagram yang bisa dibaca orang lain tanpa penjelasan lisan. Jadi saya menamai relasi dengan kata kerja yang jelas dan menandai setiap kunci. Sehari-hari saya bekerja di Linux, memakai React untuk antarmuka dan Jupyter untuk menguji ide dengan data.",
-      en: "I prefer diagrams that other people can read without me explaining them. So I name relationships with clear verbs and mark every key. Day to day I work on Linux, with React for interfaces and Jupyter to test ideas with data.",
+      id: "Saya lebih suka diagram yang bisa dibaca orang lain tanpa penjelasan lisan. Jadi saya menamai relasi dengan kata kerja yang jelas dan menandai setiap kunci. Sehari-hari saya memakai React untuk antarmuka dan Jupyter untuk menguji ide dengan data.",
+      en: "I prefer diagrams that other people can read without me explaining them. So I name relationships with clear verbs and mark every key. Day to day I use React for interfaces and Jupyter to test ideas with data.",
     },
   ] as Teks[],
   fakta: [
@@ -128,7 +128,7 @@ export const keahlian: { nama: Teks; isi: Teks[] }[] = [
   { nama: { id: "Web", en: "Web" }, isi: [{ id: "TypeScript", en: "TypeScript" }, { id: "React", en: "React" }, { id: "Next.js", en: "Next.js" }, { id: "PHP dan Laravel", en: "PHP and Laravel" }, { id: "FastAPI", en: "FastAPI" }, { id: "Flask", en: "Flask" }, { id: "REST API", en: "REST APIs" }] },
   { nama: { id: "AI", en: "AI" }, isi: [{ id: "Fine-tuning (QLoRA, Unsloth)", en: "Fine-tuning (QLoRA, Unsloth)" }, { id: "model lokal (Ollama)", en: "local models (Ollama)" }] },
   { nama: { id: "Pengolahan data", en: "Working with data" }, isi: ["Python", "NumPy", "Pandas", "Jupyter"].map((x) => ({ id: x, en: x })) },
-  { nama: { id: "Alat kerja", en: "Tools" }, isi: [{ id: "Git dan GitHub", en: "Git and GitHub" }, { id: "Linux", en: "Linux" }, { id: "Figma", en: "Figma" }, { id: "Postman", en: "Postman" }] },
+  { nama: { id: "Alat kerja", en: "Tools" }, isi: [{ id: "Git dan GitHub", en: "Git and GitHub" }, { id: "Figma", en: "Figma" }, { id: "Postman", en: "Postman" }] },
 ];
 
 export const langkah: { judul: Teks; isi: Teks }[] = [
