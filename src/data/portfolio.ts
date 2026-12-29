@@ -13,8 +13,8 @@ export const profil = {
   // Baris pertama tampil besar. Tautan ke kartu proyek ditulis [nama](#id).
   tentang: [
     {
-      id: "Saya mahasiswa IT yang suka ngulik banyak hal, apalagi AI dan IoT.",
-      en: "I’m an IT student who likes to tinker with all sorts of things, above all AI and IoT.",
+      id: "Saya mahasiswa IT yang suka ngulik banyak hal, apalagi AI, mobile, dan IoT.",
+      en: "I’m an IT student who likes to tinker with all sorts of things, above all AI, mobile and IoT.",
     },
     {
       id: "Proyek saya biasanya berangkat dari hal yang dekat. Untuk teman-teman kampus, saya dan tim membuat [Recca](#P2), marketplace tempat mereka bisa berjualan dan saling menawar. Untuk diri sendiri, saya membuat [VeloKas](#P3), pencatat keuangan yang berjalan di laptop saya. Dan untuk cerita rakyat Minangkabau, ada [KabaAI](#P1), AI yang menuturkannya kembali dalam bahasa Minang.",
@@ -33,7 +33,7 @@ export const profil = {
     [{ id: "Nama", en: "Name" }, { id: "Dzaki Naufal Putra", en: "Dzaki Naufal Putra" }],
     [{ id: "Kampus", en: "Campus" }, { id: "Politeknik Negeri Padang", en: "Politeknik Negeri Padang, Indonesia" }],
     [{ id: "Studi", en: "Studying" }, { id: "D4 Teknologi Rekayasa Perangkat Lunak, semester 5", en: "Software Engineering Technology, 5th semester" }],
-    [{ id: "Minat", en: "Interests" }, { id: "AI, IoT, perancangan basis data, pengembangan web", en: "AI, IoT, database design, web development" }],
+    [{ id: "Minat", en: "Interests" }, { id: "AI, aplikasi mobile, IoT, pengembangan web, perancangan basis data", en: "AI, mobile apps, IoT, web development, database design" }],
     [{ id: "Terbuka untuk", en: "Open to" }, { id: "Kolaborasi di bidang AI, web, dan data", en: "Collaborating on AI, web and data" }],
     [{ id: "Bahasa", en: "Languages" }, { id: "Indonesia", en: "Indonesian" }],
   ] as [Teks, Teks][],
