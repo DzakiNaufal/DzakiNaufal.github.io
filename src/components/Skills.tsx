@@ -1,27 +1,20 @@
-import { Code, Database, GitBranch } from "lucide-react";
 import { useBahasa } from "../bahasa";
 import { keahlian } from "../data/portfolio";
 import { Reveal } from "./Reveal";
-
-const ikon = [Database, Code, GitBranch];
 
 export function Skills() {
   const { t } = useBahasa();
   return (
     <Reveal id="keahlian">
       <h2 className="heading">{t({ id: "Keahlian", en: "Skills" })}</h2>
-      <div className="mt-7 grid divide-y divide-rule rounded-2xl border border-rule bg-card min-[760px]:grid-cols-3 min-[760px]:divide-x min-[760px]:divide-y-0">
-        {keahlian.map((k, i) => {
-          const Ikon = ikon[i % ikon.length];
-          return (
-            <div key={k.nama.id} className="p-[clamp(20px,2.6vw,32px)]">
-              <Ikon size={24} strokeWidth={1.5} aria-hidden className="mb-4 text-acc min-[760px]:mb-10" />
-              <h3 className="text-[1.12rem] font-medium tracking-[-0.012em]">{t(k.nama)}</h3>
-              <ul className="mt-3 text-muted">{k.isi.map((x) => <li key={x.id} className="py-1">{t(x)}</li>)}</ul>
-            </div>
-          );
-        })}
-      </div>
+      <dl className="mt-7 divide-y divide-rule border-y border-rule">
+        {keahlian.map((k) => (
+          <div key={k.nama.id} className="grid gap-x-8 gap-y-1.5 py-5 min-[680px]:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] min-[680px]:items-baseline min-[680px]:py-6">
+            <dt className="text-muted">{t(k.nama)}</dt>
+            <dd className="text-[clamp(1.12rem,2.2vw,1.42rem)] leading-snug tracking-[-0.015em] text-pretty">{k.isi.map(t).join(", ")}</dd>
+          </div>
+        ))}
+      </dl>
     </Reveal>
   );
 }

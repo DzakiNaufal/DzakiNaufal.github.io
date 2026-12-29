@@ -73,7 +73,7 @@ export function Schema({ onBidang }: { onBidang: (b: Bidang | null) => void }) {
 
   return (
     <div className="mt-[clamp(40px,6vw,72px)] grid overflow-hidden rounded-2xl border border-rule bg-card min-[960px]:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
-      <div className="dots @container min-w-0 p-[clamp(18px,3.4vw,44px)]">
+      <div className="@container min-w-0 p-[clamp(18px,3.4vw,44px)]">
         <div ref={can} role="group" aria-label={t({ id: "Skema data interaktif tentang Dzakk", en: "Interactive data schema of Dzakk" })}
           className="relative @min-[540px]:grid @min-[540px]:grid-cols-[minmax(0,1fr)_148px_minmax(0,1fr)] @min-[540px]:items-start">
           {kawat && (

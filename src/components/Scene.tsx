@@ -8,15 +8,15 @@ import * as THREE from "three";
 /* Tiga lapisan sebuah aplikasi, dari bawah: basis data, API, tampilan. */
 const LAPISAN: Teks[] = [{ id: "Basis data", en: "Database" }, { id: "API", en: "API" }, { id: "Tampilan", en: "Interface" }];
 const SISI = 2.8;
-const JARAK = 1.45;
-const GESER = -0.45;
+const JARAK = 1.55;
+const GESER = -0.55;
 const TIANG: [number, number][] = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 
-type Warna = Record<"card" | "raise" | "line" | "ink" | "muted" | "acc", string>;
+type Warna = Record<"card" | "rule" | "line" | "ink" | "muted" | "acc", string>;
 const bacaWarna = (): Warna => {
   const s = getComputedStyle(document.documentElement);
   const v = (n: string) => s.getPropertyValue(`--${n}`).trim();
-  return { card: v("card"), raise: v("raise"), line: v("line"), ink: v("ink"), muted: v("muted"), acc: v("acc") };
+  return { card: v("card"), rule: v("rule"), line: v("line"), ink: v("ink"), muted: v("muted"), acc: v("acc") };
 };
 
 function useWarna() {
@@ -82,7 +82,7 @@ function Api({ w }: { w: Warna }) {
   const y = 0.06;
   return (
     <>
-      <Balok p={[0, 0.14, 0]} s={[0.8, 0.2, 0.8]} c={w.raise} garis={w.acc} />
+      <Balok p={[0, 0.14, 0]} s={[0.8, 0.2, 0.8]} c={w.rule} garis={w.acc} />
       {[-0.24, 0, 0.24].map((d) => (
         <group key={d}>
           <Balok p={[0.85, y, d]} s={[0.9, 0.02, 0.035]} c={w.muted} /><Balok p={[-0.85, y, d]} s={[0.9, 0.02, 0.035]} c={w.muted} />
@@ -98,12 +98,12 @@ function Tampilan({ w }: { w: Warna }) {
   return (
     <>
       <Balok p={[0, y, -1.12]} s={[2.4, 0.05, 0.26]} c={w.line} />
-      <Balok p={[-0.86, y, 0.2]} s={[0.68, 0.05, 2.06]} c={w.raise} garis={w.line} />
-      <Balok p={[0.42, y, -0.4]} s={[1.56, 0.05, 0.86]} c={w.raise} garis={w.line} />
+      <Balok p={[-0.86, y, 0.2]} s={[0.68, 0.05, 2.06]} c={w.rule} garis={w.line} />
+      <Balok p={[0.42, y, -0.4]} s={[1.56, 0.05, 0.86]} c={w.rule} garis={w.line} />
       <Balok p={[0, y + 0.05, -0.52]} s={[0.5, 0.04, 0.12]} c={w.ink} />
       <Balok p={[-0.02, y + 0.05, -0.22]} s={[0.46, 0.06, 0.2]} c={w.acc} />
-      <Balok p={[0, y, 0.72]} s={[0.7, 0.05, 1]} c={w.raise} garis={w.line} />
-      <Balok p={[0.84, y, 0.72]} s={[0.7, 0.05, 1]} c={w.raise} garis={w.line} />
+      <Balok p={[0, y, 0.72]} s={[0.7, 0.05, 1]} c={w.rule} garis={w.line} />
+      <Balok p={[0.84, y, 0.72]} s={[0.7, 0.05, 1]} c={w.rule} garis={w.line} />
     </>
   );
 }
@@ -134,7 +134,7 @@ function Tumpukan({ label, putar, diam }: { label: RefObject<(HTMLSpanElement | 
       l.position.y = (i - 1) * JARAK + (1 - masuk) * (1.1 + i * 0.5) + (diam ? 0 : Math.sin(t * 0.9 + i * 0.8) * 0.035);
       const el = label.current[i];
       if (el) {
-        v.set(GESER + 2.12, l.position.y, 0).project(camera);
+        v.set(GESER + 2.1, l.position.y, 0).project(camera);
         el.style.transform = `translate(${((v.x + 1) / 2) * size.width}px,${((1 - v.y) / 2) * size.height}px) translateY(-50%)`;
         el.style.opacity = String(masuk);
       }
@@ -149,7 +149,7 @@ function Tumpukan({ label, putar, diam }: { label: RefObject<(HTMLSpanElement | 
       <group ref={semua} rotation={[0, Math.PI / 4, 0]}>
         {LAPISAN.map((n, i) => (
           <group key={n.id} ref={(e) => { lapis.current[i] = e; }}>
-            <Balok p={[0, 0, 0]} s={[SISI, 0.09, SISI]} c={w.card} garis={i === 0 ? w.muted : w.line} opasitas={i === 0 ? 1 : 0.72} />
+            <Balok p={[0, 0, 0]} s={[SISI, 0.09, SISI]} c={w.card} garis={i === 0 ? w.muted : w.line} opasitas={i === 0 ? 1 : i === 1 ? 0.5 : 0.82} />
             {i === 0 && <Data w={w} diam={diam} />}
             {i === 1 && <Api w={w} />}
             {i === 2 && <Tampilan w={w} />}
@@ -199,7 +199,7 @@ export default function Scene() {
         <Tumpukan label={label} putar={putar} diam={diam} />
       </Canvas>
       {LAPISAN.map((n, i) => (
-        <span key={n.id} ref={(e) => { label.current[i] = e; }} className="pointer-events-none absolute top-0 left-0 pl-2 text-[13px] whitespace-nowrap text-muted opacity-0">{t(n)}</span>
+        <span key={n.id} ref={(e) => { label.current[i] = e; }} className="pointer-events-none absolute top-0 left-0 flex items-center gap-2 text-[13px] before:h-px before:w-3.5 before:bg-line whitespace-nowrap text-muted opacity-0">{t(n)}</span>
       ))}
     </div>
   );

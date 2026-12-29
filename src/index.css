@@ -19,14 +19,14 @@
   --bg: #0c0d10; --card: #131519; --raise: #1b1e24;
   --rule: #262930; --line: #414652;
   --ink: #f3f4f6; --muted: #9a9fab;
-  --acc: #7aa2ff; --glow: #18213a;
+  --acc: #7aa2ff;
 }
 :root[data-mode="terang"] {
   color-scheme: light;
   --bg: #fbfbfc; --card: #ffffff; --raise: #f1f2f5;
   --rule: #e0e2e8; --line: #b3b8c4;
   --ink: #111318; --muted: #5a5f6b;
-  --acc: #2b5bd7; --glow: #e6ecfb;
+  --acc: #2b5bd7;
 }
 
 @theme inline {
@@ -56,6 +56,4 @@
 
 @utility shell { @apply mx-auto w-full max-w-[1168px] px-5 sm:px-6; }
 @utility heading { @apply text-[clamp(1.9rem,4.4vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.035em]; }
-@utility glow { background: radial-gradient(90% 520px at 50% 0, var(--glow), transparent); }
-@utility dots { background: radial-gradient(var(--rule) 1px, transparent 1.2px) 0 0 / 22px 22px; }
 @utility no-bar { scrollbar-width: none; }

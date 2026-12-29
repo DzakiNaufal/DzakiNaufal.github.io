@@ -71,7 +71,7 @@ export const proyek: Proyek[] = [
 ];
 
 export const keahlian: { nama: Teks; isi: Teks[] }[] = [
-  { nama: { id: "Basis data", en: "Databases" }, isi: [{ id: "Diagram ER (notasi Chen)", en: "ER diagrams (Chen notation)" }, { id: "Normalisasi", en: "Normalization" }, { id: "MySQL dan SQL", en: "MySQL and SQL" }] },
+  { nama: { id: "Basis data", en: "Databases" }, isi: [{ id: "Diagram ER (notasi Chen)", en: "ER diagrams (Chen notation)" }, { id: "normalisasi", en: "normalization" }, { id: "MySQL dan SQL", en: "MySQL and SQL" }] },
   { nama: { id: "Web", en: "Web" }, isi: [{ id: "HTML, CSS, JavaScript", en: "HTML, CSS, JavaScript" }, { id: "PHP dan Laravel", en: "PHP and Laravel" }, { id: "REST API", en: "REST APIs" }] },
   { nama: { id: "Alat kerja", en: "Tools" }, isi: [{ id: "Git dan GitHub", en: "Git and GitHub" }, { id: "Figma", en: "Figma" }, { id: "Postman", en: "Postman" }] },
 ];

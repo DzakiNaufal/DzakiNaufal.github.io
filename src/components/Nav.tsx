@@ -34,19 +34,19 @@ export function Nav({ onBahasa }: { onBahasa: () => void }) {
   return (
     <nav aria-label={t({ id: "Navigasi", en: "Navigation" })} className="sticky top-0 z-10 border-b border-rule bg-bg pt-[env(safe-area-inset-top,0px)]">
       <div className="shell flex items-center gap-2 py-1.5">
-        <div className="no-bar -ml-3 flex min-w-0 flex-1 overflow-x-auto">
+        <div className="no-bar -ml-[5px] flex min-[385px]:-ml-2 sm:-ml-3 min-w-0 flex-1 overflow-x-auto">
           {menu.map(([id, teks]) => (
             <a key={id} href={`#${id}`} aria-current={aktif === id ? "location" : undefined}
-              className="relative flex-none rounded-lg px-3 py-2.5 text-[0.92rem] text-muted transition-colors hover:text-ink focus-visible:-outline-offset-2 aria-[current]:text-ink">
+              className={`relative flex-none rounded-lg px-[5px] min-[385px]:px-2 sm:px-3 py-2.5 text-[0.88rem] text-muted transition-colors hover:text-ink min-[385px]:text-[0.92rem] focus-visible:-outline-offset-2 aria-[current]:text-ink ${id === "cara-kerja" ? "max-sm:hidden" : ""}`}>
               {aktif === id && <motion.span layoutId="nav" className="absolute inset-x-0 inset-y-1 rounded-lg bg-raise" />}
               <span className="relative">{t(teks)}</span>
             </a>
           ))}
         </div>
         <button type="button" onClick={onBahasa} aria-label={bahasa === "id" ? "EN, switch to English" : "ID, ganti ke Bahasa Indonesia"}
-          className="grid size-11 flex-none place-items-center rounded-lg text-[0.92rem] text-muted transition-colors hover:text-ink">{bahasa === "id" ? "EN" : "ID"}</button>
+          className="grid h-11 w-10 flex-none place-items-center rounded-lg text-[0.92rem] text-muted transition-colors hover:text-ink">{bahasa === "id" ? "EN" : "ID"}</button>
         <button type="button" onClick={gantiTema} aria-label={t({ id: "Ganti tema", en: "Switch theme" })} title={t({ id: "Ganti tema", en: "Switch theme" })}
-          className="-mr-3 grid size-11 flex-none place-items-center rounded-lg text-muted transition-colors hover:text-ink">
+          className="-mr-3 -ml-2 grid size-11 flex-none place-items-center rounded-lg text-muted transition-colors hover:text-ink">
           <Contrast size={18} strokeWidth={1.75} aria-hidden />
         </button>
       </div>

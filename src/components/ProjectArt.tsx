@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import { motion } from "motion/react";
+import { useState, type ReactNode } from "react";
+import { useBahasa } from "../bahasa";
 
 const kotak = "fill-raise stroke-line";
 const sorot = "fill-acc/20 stroke-acc";
@@ -11,20 +13,29 @@ const M = ({ x, y, c = "fill-ink", children }: { x: number; y: number; c?: strin
 const Entitas = ({ x, y, w, children }: { x: number; y: number; w: number; children: string }) => (
   <><rect x={x} y={y} width={w} height={40} rx={7} className={kotak} /><T x={x + w / 2} y={y + 20}>{children}</T></>
 );
-const Relasi = ({ x, y }: { x: number; y: number }) => (
-  <path d={`M${x - 20} ${y}L${x} ${y - 15}L${x + 20} ${y}L${x} ${y + 15}Z`} className="fill-raise stroke-acc" />
+const Relasi = ({ x, y, children }: { x: number; y: number; children: string }) => (
+  <>
+    <path d={`M${x - 42} ${y}L${x} ${y - 21}L${x + 42} ${y}L${x} ${y + 21}Z`} className="fill-raise stroke-acc" />
+    <text x={x} y={y} textAnchor="middle" dominantBaseline="central" className="fill-ink text-[11px]">{children}</text>
+  </>
 );
 const Atribut = ({ x, y }: { x: number; y: number }) => (
-  <><ellipse cx={x} cy={y} rx={30} ry={16} className={kotak} /><g textDecoration="underline"><T x={x} y={y}>id</T></g></>
+  <><ellipse cx={x} cy={y} rx={30} ry={16} className={kotak} /><T x={x} y={y} c="fill-ink underline">id</T></>
 );
 const Slot = ({ x, y, w, c = kotak }: { x: number; y: number; w: number; c?: string }) => (
   <rect x={x} y={y} width={w} height={28} rx={6} className={c} />
 );
 
-const DiagramER = () => (
+// `main` naik tiap kali gambar diputar. Nilai 0 berarti diam di keadaan akhir.
+type Gerak = { main: number };
+const dari = <V,>(main: number, v: V) => (main ? v : false);
+
+const DiagramER = ({ main }: Gerak) => (
   <>
-    <path d="M104 50H200M255 70V140M66 70V104M134 160H176" className="fill-none stroke-line" />
-    <Relasi x={152} y={50} /><Relasi x={255} y={105} />
+    {["M66 70V104", "M104 50H200", "M255 70V140", "M176 160H134"].map((d, i) => (
+      <motion.path key={d} d={d} className="fill-none stroke-line" initial={dari(main, { pathLength: 0 })} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: i * 0.22 }} />
+    ))}
+    <Relasi x={152} y={50}>melakukan</Relasi><Relasi x={255} y={105}>memuat</Relasi>
     <Entitas x={28} y={30} w={76}>User</Entitas>
     <Entitas x={200} y={30} w={110}>Transaction</Entitas>
     <Entitas x={176} y={140} w={150}>TransactionItems</Entitas>
@@ -32,59 +43,82 @@ const DiagramER = () => (
   </>
 );
 
-const Kasir = () => (
-  <>
-    <rect x={34} y={32} width={206} height={146} rx={12} className={kotak} />
-    {[0, 1, 2, 3, 4, 5].map((i) => {
-      const x = 48 + (i % 3) * 60, y = 46 + (i > 2 ? 62 : 0);
-      return (
-        <g key={i}>
-          <rect x={x} y={y} width={52} height={54} rx={7} className={i === 1 ? sorot : "fill-bg stroke-rule"} />
-          <rect x={x + 8} y={y + 40} width={26} height={5} rx={2} className={i === 1 ? "fill-acc" : "fill-line"} />
-        </g>
-      );
-    })}
-    <path d="M218 54h108v128l-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8z" className="fill-card stroke-line" />
-    {[44, 34, 50].map((w, i) => (
-      <g key={w} className="fill-line">
-        <rect x={232} y={74 + i * 17} width={w} height={6} rx={2} /><rect x={292} y={74 + i * 17} width={20} height={6} rx={2} />
-      </g>
-    ))}
-    <path d="M232 129h80" strokeDasharray="3 4" className="stroke-line" />
-    <T x={248} y={148}>Total</T>
-    <rect x={282} y={143} width={30} height={10} rx={3} className="fill-acc" />
-  </>
-);
+const Kasir = ({ main }: Gerak) => {
+  const pesan = [[4, 44], [0, 34], [1, 50]];
+  return (
+    <>
+      <rect x={34} y={32} width={206} height={146} rx={12} className={kotak} />
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const x = 48 + (i % 3) * 60, y = 46 + (i > 2 ? 62 : 0), urut = pesan.findIndex(([p]) => p === i);
+        return (
+          <g key={i}>
+            <rect x={x} y={y} width={52} height={54} rx={7} className="fill-bg stroke-rule" />
+            {urut >= 0 && (
+              <motion.rect x={x} y={y} width={52} height={54} rx={7} className={sorot} initial={dari(main, { opacity: 0 })}
+                animate={{ opacity: urut === 2 ? 1 : main ? [0, 1, 0] : 0 }} transition={{ duration: urut === 2 ? 0.2 : 0.55, delay: 0.2 + urut * 0.5 }} />
+            )}
+            <rect x={x + 8} y={y + 40} width={26} height={5} rx={2} className="fill-line" />
+          </g>
+        );
+      })}
+      <path d="M218 54h108v128l-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8z" className="fill-card stroke-line" />
+      {pesan.map(([p, w], i) => (
+        <motion.g key={p} className="fill-muted" initial={dari(main, { opacity: 0, y: -8 })} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.32 + i * 0.5, duration: 0.25 }}>
+          <rect x={232} y={74 + i * 17} width={w} height={6} rx={2} /><rect x={292} y={74 + i * 17} width={20} height={6} rx={2} />
+        </motion.g>
+      ))}
+      <path d="M232 129h80" strokeDasharray="3 4" className="stroke-line" />
+      <T x={248} y={148}>Total</T>
+      <motion.rect x={270} y={143} width={42} height={10} rx={3} className="fill-acc" style={{ originX: 1 }} initial={dari(main, { scaleX: 0 })}
+        animate={{ scaleX: main ? [0, 0.4, 0.4, 0.7, 0.7, 1] : 1 }} transition={{ duration: 1.25, delay: 0.32, times: [0, 0.1, 0.4, 0.5, 0.8, 0.9] }} />
+    </>
+  );
+};
 
-const Jadwal = () => (
-  <>
-    {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${96 + i * 60} 28V184`} className="stroke-rule" />)}
-    {["Ruang A", "Ruang B", "Ruang C"].map((r, i) => <T key={r} x={54} y={58 + i * 50} c="fill-muted">{r}</T>)}
-    <Slot x={96} y={44} w={110} /><Slot x={240} y={44} w={84} />
-    <Slot x={126} y={100} w={104} /><rect x={194} y={86} width={114} height={28} rx={6} className="fill-bg" />
-    <Slot x={194} y={86} w={114} c={sorot} /><T x={251} y={100} c="fill-acc">Bentrok</T>
-    <Slot x={96} y={144} w={64} /><Slot x={186} y={144} w={130} /><T x={251} y={158}>Disetujui</T>
-  </>
-);
+/** Pengajuan yang bentrok digeser ke jam kosong, lalu disetujui. */
+const Jadwal = ({ main }: Gerak) => {
+  const { t } = useBahasa();
+  const w = { duration: 0.45, delay: 1, ease: [0.3, 0, 0.1, 1] as const };
+  return (
+    <>
+      {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${96 + i * 60} 28V184`} className="stroke-rule" />)}
+      {["A", "B", "C"].map((r, i) => <T key={r} x={54} y={58 + i * 50} c="fill-muted">{t({ id: `Ruang ${r}`, en: `Room ${r}` })}</T>)}
+      <Slot x={96} y={44} w={110} /><Slot x={246} y={44} w={78} />
+      <Slot x={96} y={94} w={132} />
+      <Slot x={96} y={144} w={64} /><Slot x={186} y={144} w={138} />
+      <motion.g initial={dari(main, { x: -62, y: -12 })} animate={{ x: 0, y: 0 }} transition={w}>
+        <rect x={240} y={94} width={84} height={28} rx={6} className="fill-bg" /><Slot x={240} y={94} w={84} c={sorot} />
+        {main > 0 && <motion.g initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ duration: 0.12, delay: 1.1 }}><T x={282} y={108} c="fill-acc">{t({ id: "Bentrok", en: "Clash" })}</T></motion.g>}
+        <motion.g initial={dari(main, { opacity: 0 })} animate={{ opacity: 1 }} transition={{ duration: 0.15, delay: main ? 1.35 : 0 }}><T x={282} y={108} c="fill-acc">{t({ id: "Disetujui", en: "Approved" })}</T></motion.g>
+      </motion.g>
+    </>
+  );
+};
 
-const Api = () => (
+const Api = ({ main }: Gerak) => (
   <>
     {[["POST", "/catatan", "201"], ["GET", "/catatan?cari=", "200"], ["PUT", "/catatan/{id}", "200"]].map(([m, p, s], i) => (
       <g key={m}>
         <rect x={28} y={27 + i * 58} width={304} height={40} rx={8} className={kotak} />
-        <M x={42} y={47 + i * 58} c="fill-acc">{m}</M><M x={92} y={47 + i * 58}>{p}</M><M x={294} y={47 + i * 58} c="fill-muted">{s}</M>
+        <M x={42} y={47 + i * 58} c="fill-acc">{m}</M><M x={92} y={47 + i * 58}>{p}</M>
+        <motion.g initial={dari(main, { opacity: 0, x: 8 })} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 + i * 0.4, duration: 0.25 }}><M x={294} y={47 + i * 58} c="fill-muted">{s}</M></motion.g>
       </g>
     ))}
   </>
 );
 
 // Proyek baru tanpa ilustrasi tetap tampil, hanya tanpa gambar.
-const gambar: Record<string, () => ReactNode> = { P1: DiagramER, P2: Kasir, P3: Jadwal, P4: Api };
+const gambar: Record<string, (g: Gerak) => ReactNode> = { P1: DiagramER, P2: Kasir, P3: Jadwal, P4: Api };
 
 export function ProjectArt({ id }: { id: string }) {
+  const [main, setMain] = useState(0);
   const Gambar = gambar[id];
   if (!Gambar) return null;
+  const putar = () => setMain((n) => n + 1);
   return (
-    <svg viewBox="0 0 360 210" aria-hidden className="block h-auto w-full border-b border-rule bg-bg"><Gambar /></svg>
+    <motion.svg viewBox="0 0 360 210" aria-hidden onViewportEnter={putar} viewport={{ once: true, amount: 0.6 }} onPointerEnter={(e) => e.pointerType === "mouse" && putar()} onTap={putar}
+      className="block h-auto w-full border-b border-rule bg-bg">
+      <Gambar key={main} main={main} />
+    </motion.svg>
   );
 }

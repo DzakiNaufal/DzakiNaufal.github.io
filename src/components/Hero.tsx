@@ -28,7 +28,7 @@ export function Hero({ onBidang }: { onBidang: (b: Bidang | null) => void }) {
   useEffect(() => setTigaD(adaWebGL() ? "siap" : "tidak"), []);
 
   return (
-    <header className="glow pt-[clamp(40px,5vw,64px)]">
+    <header className="pt-[clamp(40px,5vw,64px)]">
       <div className="shell">
         <div className={`grid items-center gap-x-8 ${tigaD === "tidak" ? "" : "min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]"}`}>
           <div>
