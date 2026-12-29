@@ -1,36 +1,43 @@
-import type { ReactNode } from "react";
+import { motion } from "motion/react";
 import { useBahasa } from "../bahasa";
-import { proyek, ui } from "../data/portfolio";
-import { Api } from "../demos/Api";
-import { Er } from "../demos/Er";
-import { Kasir } from "../demos/Kasir";
-import { Ruang } from "../demos/Ruang";
+import { proyek, type Bidang, type Teks } from "../data/portfolio";
+import { ProjectArt } from "./ProjectArt";
+import { Reveal } from "./Reveal";
 
-// Proyek baru tanpa demo tetap tampil, hanya tanpa bagian kanan.
-const demo: Record<string, () => ReactNode> = { "basis-data-transaksi": Er, kasir: Kasir, ruang: Ruang, "api-catatan": Api };
+const saringan: [Bidang | null, Teks][] = [[null, { id: "Semua", en: "All" }], ["db", { id: "Basis data", en: "Databases" }], ["web", { id: "Web", en: "Web" }]];
 
-export function Projects() {
+export function Projects({ bidang, onBidang }: { bidang: Bidang | null; onBidang: (b: Bidang | null) => void }) {
   const { t } = useBahasa();
   return (
-    <section id="proyek" className="shell pt-16 sm:pt-24">
-      <h2 className="judul-besar">{t(ui.proyek)}</h2>
-      <p className="mt-3 max-w-[52ch] text-pretty text-muted">{t(ui.catatanDemo)}</p>
-      <div className="mt-12 grid gap-24 sm:mt-14 sm:gap-36">
-        {proyek.map((p) => {
-          const Demo = demo[p.id];
-          return (
-            <article key={p.id} id={p.id} className="grid gap-x-16 gap-y-9 min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-              <div>
-                <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.12] font-semibold tracking-[-0.02em] text-balance">{t(p.judul)}</h3>
-                <p className="mt-3 max-w-[46ch] text-pretty text-muted">{t(p.deskripsi)}</p>
-                <p className="mt-3">{t(p.alat)}</p>
-                {p.kode && <a href={p.kode} aria-label={`${t(ui.kode)}: ${t(p.judul)}`} className="tautan mt-1 inline-flex min-h-11 items-center">{t(ui.kode)}</a>}
-              </div>
-              {Demo && <div className="min-w-0"><Demo /></div>}
-            </article>
-          );
-        })}
+    <Reveal id="proyek">
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-[18px]">
+        <h2 className="heading">{t({ id: "Proyek", en: "Projects" })}</h2>
+        <div role="group" aria-label={t({ id: "Sorot proyek", en: "Highlight projects" })} className="flex rounded-[10px] border border-rule bg-card p-[3px]">
+          {saringan.map(([k, teks]) => (
+            <button key={teks.id} type="button" aria-pressed={bidang === k} onClick={() => onBidang(k)}
+              className="relative min-h-10 rounded-[7px] px-3.5 text-[0.92rem] text-muted transition-colors hover:text-ink aria-pressed:text-ink">
+              {bidang === k && <motion.span layoutId="saring" className="absolute inset-0 rounded-[7px] bg-raise" />}
+              <span className="relative">{t(teks)}</span>
+            </button>
+          ))}
+        </div>
       </div>
-    </section>
+      <div className="grid gap-4 min-[680px]:grid-cols-2">
+        {proyek.map((p, i) => (
+          <motion.div key={p.id} className="grid min-w-0" initial={{ y: 48 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.15 }}
+            transition={{ type: "spring", stiffness: 130, damping: 20, delay: (i % 2) * 0.08 }}>
+          <motion.article initial={false} whileHover={{ y: -5 }} whileTap={{ scale: 0.985 }} animate={{ opacity: !bidang || p.bidang.includes(bidang) ? 1 : 0.3 }}
+            className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-rule bg-card transition-colors hover:border-line">
+            <ProjectArt id={p.id} />
+            <div className="flex flex-1 flex-col p-[clamp(18px,2.2vw,26px)]">
+              <h3 className="text-[1.12rem] leading-snug font-medium tracking-[-0.012em]">{t(p.judul)}</h3>
+              <p className="mt-1.5 mb-5 text-[0.97rem] text-muted">{t(p.deskripsi)}</p>
+              <p className="mt-auto font-mono text-[0.84rem]"><span className="mr-3 text-acc">{p.id}</span>{t(p.stack)}</p>
+            </div>
+          </motion.article>
+          </motion.div>
+        ))}
+      </div>
+    </Reveal>
   );
 }
