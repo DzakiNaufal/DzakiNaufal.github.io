@@ -24,8 +24,8 @@ export const profil = {
       en: "I study at Politeknik Negeri Padang, in the four-year applied degree in Software Engineering Technology. The part I enjoy most is getting the data and its structure right before a line of code is written: which entities exist, who owns what, and which keys connect them.",
     },
     {
-      id: "Saya lebih suka diagram yang bisa dibaca orang lain tanpa penjelasan lisan. Jadi saya menamai relasi dengan kata kerja yang jelas dan menandai setiap kunci. Sehari-hari saya memakai React untuk antarmuka dan Jupyter untuk menguji ide dengan data.",
-      en: "I prefer diagrams that other people can read without me explaining them. So I name relationships with clear verbs and mark every key. Day to day I use React for interfaces and Jupyter to test ideas with data.",
+      id: "Proyek saya biasanya berangkat dari hal yang dekat: marketplace untuk teman-teman kampus, pencatat keuangan untuk saya sendiri, dan AI yang bercerita dalam bahasa Minang. Sehari-hari saya memakai React untuk antarmuka dan Jupyter untuk menguji ide dengan data.",
+      en: "My projects usually start close to home: a marketplace for people on my campus, a finance tracker for myself, and an AI that tells stories in Minang. Day to day I use React for interfaces and Jupyter to test ideas with data.",
     },
   ] as Teks[],
   fakta: [
