@@ -133,10 +133,10 @@ export const keahlian: { nama: Teks; isi: Teks[] }[] = [
 ];
 
 export const langkah: { judul: Teks; isi: Teks }[] = [
-  { judul: { id: "Pahami kebutuhan", en: "Understand the need" }, isi: { id: "Siapa penggunanya dan apa yang harus bisa mereka lakukan.", en: "Who the users are and what they must be able to do." } },
-  { judul: { id: "Rancang data", en: "Design the data" }, isi: { id: "Entitas, atribut, relasi, lalu kunci primer dan kunci asing.", en: "Entities, attributes, relationships, then primary and foreign keys." } },
-  { judul: { id: "Bangun", en: "Build" }, isi: { id: "Tabel dan API dulu, tampilan setelah datanya stabil.", en: "Tables and API first, the interface once the data is stable." } },
-  { judul: { id: "Uji", en: "Test" }, isi: { id: "Coba alur utama dengan data nyata sebelum diserahkan.", en: "Try the main flow with real data before handing it over." } },
+  { judul: { id: "Tulis kebutuhannya dulu", en: "Write the need down first" }, isi: { id: "Siapa yang memakai, apa masalahnya, dan apa yang belum perlu dibuat. Recca dan VeloKas punya dokumennya sendiri.", en: "Who it’s for, what the problem is, and what can wait. Recca and VeloKas each have a document for this." } },
+  { judul: { id: "Bagi jadi tahap kecil", en: "Split it into small stages" }, isi: { id: "Setiap tahap punya hasil yang bisa dicoba. Saya tinjau dulu sebelum lanjut ke tahap berikutnya.", en: "Each stage ends with something I can try. I review it before moving on to the next." } },
+  { judul: { id: "Kerjakan intinya dulu", en: "Build the core first" }, isi: { id: "Data dan backend untuk aplikasi, dataset dan model untuk AI. Setelah itu baru tampilannya.", en: "Data and backend for an app, dataset and model for AI. The interface comes after that." } },
+  { judul: { id: "Coba, lalu perbaiki", en: "Try it, then fix it" }, isi: { id: "VeloKas saya coba di HP sendiri. Di KabaAI, saya membetulkan fakta di delapan cerita setelah memeriksanya lagi.", en: "I try VeloKas on my own phone. In KabaAI, I corrected facts in eight stories after checking them again." } },
 ];
 
 export const kontak = [
