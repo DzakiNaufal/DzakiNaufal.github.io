@@ -11,6 +11,6 @@ export default defineConfig(({ mode, isSsrBuild }) => {
     base: "/",
     publicDir: satu ? false : "public",
     plugins: [react(), tailwindcss(), ...(satu ? [viteSingleFile()] : [])],
-    build: { outDir: satu ? "dist-satu" : "dist", chunkSizeWarningLimit: 1000 },
+    build: { outDir: satu ? "dist-satu" : "dist", chunkSizeWarningLimit: 1000, assetsInlineLimit: 8192 },
   };
 });

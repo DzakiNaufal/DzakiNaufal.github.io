@@ -38,6 +38,12 @@
   --color-acc: var(--acc);
 }
 
+/* Pergantian tema, lihat src/tema.ts */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.tema-tutup::view-transition-old(root) { z-index: 2; }
+.tema-ganti *, .tema-ganti *::before, .tema-ganti *::after { transition: none !important; }
+.tema-pudar *, .tema-pudar *::before, .tema-pudar *::after { transition: background-color 0.4s, color 0.4s, border-color 0.4s, fill 0.4s, stroke 0.4s !important; }
+
 @layer base {
   html {
     background: var(--bg);
