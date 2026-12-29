@@ -1,9 +1,9 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import logo from "../assets/logo.webp";
 import { useBahasa } from "../bahasa";
 import { kontak, menu } from "../data/portfolio";
 import { gantiTema } from "../tema";
+import { Logo } from "./Logo";
 
 const ikon = "grid size-11 flex-none place-items-center rounded-lg text-muted transition-colors hover:text-ink";
 
@@ -61,7 +61,7 @@ export function Nav({ onBahasa }: { onBahasa: () => void }) {
       className={`sticky top-0 z-20 border-b bg-bg pt-[env(safe-area-inset-top,0px)] transition-[border-color] duration-300 ${turun || buka ? "border-rule" : "border-transparent"}`}>
       <div className="shell flex h-16 items-center justify-between gap-3 min-[760px]:grid min-[760px]:grid-cols-[1fr_auto_1fr]">
         <a href="#atas" onClick={() => setBuka(false)} className="group flex items-center gap-3 justify-self-start" aria-label={t({ id: "Dzaki Naufal, ke atas", en: "Dzaki Naufal, back to top" })}>
-          <motion.img src={logo} alt="" width={38} height={38} className="size-[38px] rounded-[9px]" whileHover={{ rotate: -6, scale: 1.06 }} whileTap={{ scale: 0.92 }} />
+          <Logo className="h-[30px] w-[31px]" />
           <span className="text-[0.98rem] font-medium tracking-[-0.01em]">Dzaki Naufal</span>
         </a>
 

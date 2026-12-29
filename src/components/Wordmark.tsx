@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useState } from "react";
 
-/* Nama dipotong dua garis miring jadi tiga bagian, seperti huruf D di logo.
+/* Nama dipotong dua garis miring jadi tiga bagian.
    Angka clip adalah persen tinggi: tepi kiri dan kanan tiap potongan. */
 const POTONG = [
   { clip: "polygon(-10% -20%, 110% -20%, 110% 34%, -10% 52%)", geser: 0.022, gulir: 80 },
