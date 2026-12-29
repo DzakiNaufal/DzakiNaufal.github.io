@@ -14,7 +14,7 @@ export function About() {
         {profil.fakta.map(([k, v]) => (
           <div key={k.id} className="border-t border-rule py-[13px]">
             <dt className="text-[0.88rem] text-muted">{t(k)}</dt>
-            <dd>{t(v)}</dd>
+            <dd className="text-balance">{t(v)}</dd>
           </div>
         ))}
       </dl>

@@ -95,6 +95,7 @@ export function Schema() {
             {kolom("db", "basis_data", "true")}
             {kolom("web", "web", "true")}
             {kolom("ai", "ai", "true")}
+            {kolom("iot", "iot", "true")}
           </div>
           <button ref={rel} type="button" aria-pressed={pilih === "rel"} onClick={() => klik("rel")}
             style={kawat ? { left: kawat.rel[0], top: kawat.rel[1] } : { visibility: "hidden" }}
@@ -125,12 +126,12 @@ export function Schema() {
           <div className="min-h-[17.5em]">
             <Ganti k={pilih}>
               <table className="w-full text-left text-[0.92rem]">
-                <thead><tr>{info.kolom.map((k) => <th key={k} scope="col" className="border-b border-rule py-1.5 pr-4 font-mono text-[0.82rem] font-normal text-muted last:pr-0">{k}</th>)}</tr></thead>
+                <thead><tr>{info.kolom.map((k) => <th key={k} scope="col" className="border-b border-rule py-1.5 pr-2.5 sm:pr-4 font-mono text-[0.82rem] font-normal text-muted last:pr-0 sm:last:pr-0">{k}</th>)}</tr></thead>
                 <tbody>
                   {info.hasil.map((baris, i) => (
                     <motion.tr key={i} initial={pilih ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ delay: i * 0.05, duration: 0.18 }} className="border-b border-rule/60 align-baseline last:border-0">
                       {baris.map((sel, j) => (
-                        <td key={j} className="py-[7px] pr-4 leading-snug last:pr-0">
+                        <td key={j} className="py-[7px] pr-2.5 sm:pr-4 leading-snug last:pr-0 sm:last:pr-0">
                           {typeof sel === "string" ? <span className="font-mono text-[0.86rem]">{sel}</span>
                             : sel.ke ? <a href={`#${sel.ke}`} className="underline decoration-line underline-offset-4 transition-colors hover:text-acc hover:decoration-acc">{t(sel.teks)}</a>
                             : <span className="text-muted">{t(sel.teks)}</span>}
