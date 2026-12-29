@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useBahasa } from "../bahasa";
-import { awal, simpul, type Bidang, type NodeKey } from "../data/portfolio";
+import { adaTahun, awal, simpul, type NodeKey } from "../data/portfolio";
 
 type Kawat = { garis: string; ujung: string; rel: [number, number]; satu: [number, number]; banyak: [number, number] };
 
@@ -33,7 +33,7 @@ function ukur(can: HTMLElement, rel: HTMLElement): Kawat {
   };
 }
 
-export function Schema({ onBidang }: { onBidang: (b: Bidang | null) => void }) {
+export function Schema() {
   const { t } = useBahasa();
   const [pilih, setPilih] = useState<NodeKey | null>(null);
   const [kawat, setKawat] = useState<Kawat | null>(null);
@@ -50,10 +50,7 @@ export function Schema({ onBidang }: { onBidang: (b: Bidang | null) => void }) {
     return () => ro.disconnect();
   }, []);
 
-  const klik = (k: NodeKey) => {
-    setPilih(k);
-    onBidang(k === "db" || k === "web" ? k : null);
-  };
+  const klik = (k: NodeKey) => setPilih(k);
   const Judul = ({ k, children }: { k: NodeKey; children: ReactNode }) => (
     <button type="button" aria-pressed={pilih === k} onClick={() => klik(k)}
       className={`flex min-h-11 w-full items-center bg-raise px-3.5 text-left font-medium transition-colors hover:text-acc focus-visible:-outline-offset-3 ${terpilih}`}>
@@ -72,10 +69,12 @@ export function Schema({ onBidang }: { onBidang: (b: Bidang | null) => void }) {
   const tabel = "divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-bg";
 
   return (
-    <div className="mt-[clamp(40px,6vw,72px)] grid overflow-hidden rounded-2xl border border-rule bg-card min-[960px]:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
-      <div className="@container min-w-0 p-[clamp(18px,3.4vw,44px)]">
+    <section id="skema">
+      <h2 className="heading">{t({ id: "Data di balik portofolio ini", en: "The data behind this portfolio" })}</h2>
+    <div className="mt-7 grid overflow-hidden rounded-2xl border border-rule bg-card min-[960px]:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div className="@container grid min-w-0 content-center p-[clamp(18px,3.4vw,44px)]">
         <div ref={can} role="group" aria-label={t({ id: "Skema data interaktif tentang Dzakk", en: "Interactive data schema of Dzakk" })}
-          className="relative @min-[540px]:grid @min-[540px]:grid-cols-[minmax(0,1fr)_148px_minmax(0,1fr)] @min-[540px]:items-start">
+          className="relative @min-[540px]:grid @min-[540px]:grid-cols-[minmax(0,1fr)_132px_minmax(0,1fr)] @min-[540px]:items-start">
           {kawat && (
             <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible fill-none stroke-line stroke-[1.5]">
               <path id="kawat" d={kawat.garis} />
@@ -106,23 +105,44 @@ export function Schema({ onBidang }: { onBidang: (b: Bidang | null) => void }) {
             {kunci(undefined, "id", "PK")}
             {kunci("fk", "dzakk_id", "FK")}
             {kolom("judul", "judul", "text")}
-            {kolom("tahun", "tahun", "year")}
+            {adaTahun && kolom("tahun", "tahun", "year")}
             {kolom("stack", "stack", "text")}
           </div>
         </div>
       </div>
 
-      <div aria-live="polite" className="grid border-t border-rule min-[960px]:grid-rows-[2fr_3fr] min-[960px]:border-t-0 min-[960px]:border-l">
-        <div className="min-h-[6.6em] px-[clamp(18px,2.4vw,28px)] py-[18px]">
+      <div className="flex min-w-0 flex-col border-t border-rule min-[960px]:border-t-0 min-[960px]:border-l">
+        <div className="min-h-[6.9em] border-b border-rule px-[clamp(18px,2.4vw,28px)] py-[18px]">
           <p className="mb-1.5 text-[0.86rem] text-muted">Query</p>
           <Ganti k={pilih}><code className="font-mono text-[0.9rem] leading-relaxed wrap-anywhere text-acc">{info.sql}</code></Ganti>
         </div>
-        <div className="min-h-[8.6em] border-t border-rule px-[clamp(18px,2.4vw,28px)] py-[18px]">
-          <p className="mb-1.5 text-[0.86rem] text-muted">{t({ id: "Artinya", en: "Meaning" })}</p>
-          <Ganti k={pilih}><p className="text-pretty min-[960px]:text-[1.1rem]">{t(info.arti)}</p></Ganti>
+        <div aria-live="polite" className="flex flex-1 flex-col px-[clamp(18px,2.4vw,28px)] py-[18px]">
+          <p className="mb-1.5 text-[0.86rem] text-muted">{t({ id: `Hasil, ${info.hasil.length} baris`, en: `Result, ${info.hasil.length} ${info.hasil.length === 1 ? "row" : "rows"}` })}</p>
+          <div className="min-h-[17.5em]">
+            <Ganti k={pilih}>
+              <table className="w-full text-left text-[0.92rem]">
+                <thead><tr>{info.kolom.map((k) => <th key={k} scope="col" className="border-b border-rule py-1.5 pr-4 font-mono text-[0.82rem] font-normal text-muted last:pr-0">{k}</th>)}</tr></thead>
+                <tbody>
+                  {info.hasil.map((baris, i) => (
+                    <motion.tr key={i} initial={pilih ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ delay: i * 0.05, duration: 0.18 }} className="border-b border-rule/60 align-baseline last:border-0">
+                      {baris.map((sel, j) => (
+                        <td key={j} className="py-[7px] pr-4 leading-snug last:pr-0">
+                          {typeof sel === "string" ? <span className="font-mono text-[0.86rem]">{sel}</span>
+                            : sel.ke ? <a href={`#${sel.ke}`} className="underline decoration-line underline-offset-4 transition-colors hover:text-acc hover:decoration-acc">{t(sel.teks)}</a>
+                            : <span className="text-muted">{t(sel.teks)}</span>}
+                        </td>
+                      ))}
+                    </motion.tr>
+                  ))}
+                </tbody>
+              </table>
+            </Ganti>
+          </div>
+          <p className="mt-auto min-h-[3.2em] pt-4 text-pretty text-muted">{t(info.arti)}</p>
         </div>
       </div>
     </div>
+    </section>
   );
 }
 

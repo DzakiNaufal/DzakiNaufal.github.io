@@ -115,13 +115,13 @@ function Tumpukan({ label, putar, diam }: { label: RefObject<(HTMLSpanElement | 
   const lapis = useRef<(THREE.Group | null)[]>([]);
   const paket = useRef<(THREE.Mesh | null)[]>([]);
   const v = useMemo(() => new THREE.Vector3(), []);
-  const mulai = useRef<number | null>(null);
+  const jalan = useRef(0); // waktu tampil, tidak ikut mengulang saat adegan dijeda
 
   useEffect(() => invalidate(), [w, size, invalidate]);
 
-  useFrame(({ clock, pointer }, dt) => {
-    const t = clock.elapsedTime;
-    mulai.current ??= t;
+  useFrame(({ pointer }, dt) => {
+    jalan.current += Math.min(dt, 0.05);
+    const t = jalan.current;
     const g = semua.current!;
     const arah = Math.PI / 4 + putar.current + (diam ? 0 : Math.sin(t * 0.3) * 0.3 + pointer.x * 0.18);
     g.rotation.y = diam ? arah : THREE.MathUtils.damp(g.rotation.y, arah, 5, Math.min(dt, 0.05));
@@ -129,7 +129,7 @@ function Tumpukan({ label, putar, diam }: { label: RefObject<(HTMLSpanElement | 
     lapis.current.forEach((l, i) => {
       if (!l) return;
       // Saat dibuka, lapisan turun ke tempatnya satu per satu dari bawah.
-      const k = diam ? 1 : THREE.MathUtils.clamp((t - mulai.current! - i * 0.18) / 0.9, 0, 1);
+      const k = diam ? 1 : THREE.MathUtils.clamp((t - i * 0.18) / 0.9, 0, 1);
       const masuk = 1 - (1 - k) ** 4;
       l.position.y = (i - 1) * JARAK + (1 - masuk) * (1.1 + i * 0.5) + (diam ? 0 : Math.sin(t * 0.9 + i * 0.8) * 0.035);
       const el = label.current[i];

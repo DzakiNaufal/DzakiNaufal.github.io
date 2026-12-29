@@ -16,27 +16,29 @@ export const profil = {
       en: "I’m studying software engineering in a four-year applied degree program. The part I enjoy most is getting the data and its structure right before a line of code is written: which entities exist, who owns what, and which keys connect them.",
     },
     {
-      id: "Saya lebih suka diagram yang bisa dibaca orang lain tanpa penjelasan lisan. Jadi saya menamai relasi dengan kata kerja yang jelas dan menandai setiap kunci.",
-      en: "I prefer diagrams that other people can read without me explaining them. So I name relationships with clear verbs and mark every key.",
+      id: "Saya lebih suka diagram yang bisa dibaca orang lain tanpa penjelasan lisan. Jadi saya menamai relasi dengan kata kerja yang jelas dan menandai setiap kunci. Sehari-hari saya bekerja di Linux, memakai React untuk antarmuka dan Jupyter untuk menguji ide dengan data.",
+      en: "I prefer diagrams that other people can read without me explaining them. So I name relationships with clear verbs and mark every key. Day to day I work on Linux, with React for interfaces and Jupyter to test ideas with data.",
     },
   ] as Teks[],
   fakta: [
     [{ id: "Nama", en: "Name" }, { id: "Dzaki Naufal", en: "Dzaki Naufal" }],
     [{ id: "Studi", en: "Studying" }, { id: "D4 Teknologi Rekayasa Perangkat Lunak", en: "Software Engineering Technology (applied degree)" }],
     [{ id: "Minat", en: "Interests" }, { id: "Perancangan basis data, pengembangan web", en: "Database design, web development" }],
+    [{ id: "Terbuka untuk", en: "Open to" }, { id: "Kolaborasi di bidang web dan analisis data", en: "Collaborating on web and data projects" }],
     [{ id: "Bahasa", en: "Languages" }, { id: "Indonesia", en: "Indonesian" }],
   ] as [Teks, Teks][],
 };
 
 export const menu: [id: string, teks: Teks][] = [
-  ["tentang", { id: "Tentang", en: "About" }],
   ["proyek", { id: "Proyek", en: "Projects" }],
+  ["tentang", { id: "Tentang", en: "About" }],
   ["keahlian", { id: "Keahlian", en: "Skills" }],
   ["cara-kerja", { id: "Cara kerja", en: "Process" }],
   ["kontak", { id: "Kontak", en: "Contact" }],
 ];
 
-export type Proyek = { id: string; bidang: Bidang[]; judul: Teks; deskripsi: Teks; stack: Teks };
+// `kode` memunculkan tautan GitHub di kartu. Kolom `tahun` muncul di skema setelah semua proyek punya tahun.
+export type Proyek = { id: string; bidang: Bidang[]; judul: Teks; deskripsi: Teks; stack: Teks; kode?: string; tahun?: number };
 export const proyek: Proyek[] = [
   {
     id: "P1", bidang: ["db"],
@@ -68,12 +70,23 @@ export const proyek: Proyek[] = [
     deskripsi: { id: "REST API untuk membuat, mengubah, dan mencari catatan dengan autentikasi token.", en: "A REST API to create, edit and search notes, with token authentication." },
     stack: { id: "Laravel, Postman", en: "Laravel, Postman" },
   },
+  {
+    id: "P5", bidang: ["web"],
+    judul: { id: "Portofolio ini", en: "This portfolio" },
+    deskripsi: {
+      id: "Situs yang sedang kamu buka: dua bahasa, mode gelap dan terang, adegan 3D yang bisa diputar, dan skema data yang query-nya mengembalikan hasil.",
+      en: "The site you’re on: two languages, dark and light mode, a 3D scene you can turn, and a data schema whose queries return results.",
+    },
+    stack: { id: "React, TypeScript, Tailwind CSS, Three.js", en: "React, TypeScript, Tailwind CSS, Three.js" },
+    kode: "https://github.com/DzakiNaufal/DzakiNaufal.github.io",
+  },
 ];
 
 export const keahlian: { nama: Teks; isi: Teks[] }[] = [
   { nama: { id: "Basis data", en: "Databases" }, isi: [{ id: "Diagram ER (notasi Chen)", en: "ER diagrams (Chen notation)" }, { id: "normalisasi", en: "normalization" }, { id: "MySQL dan SQL", en: "MySQL and SQL" }] },
-  { nama: { id: "Web", en: "Web" }, isi: [{ id: "HTML, CSS, JavaScript", en: "HTML, CSS, JavaScript" }, { id: "PHP dan Laravel", en: "PHP and Laravel" }, { id: "REST API", en: "REST APIs" }] },
-  { nama: { id: "Alat kerja", en: "Tools" }, isi: [{ id: "Git dan GitHub", en: "Git and GitHub" }, { id: "Figma", en: "Figma" }, { id: "Postman", en: "Postman" }] },
+  { nama: { id: "Web", en: "Web" }, isi: [{ id: "HTML, CSS, JavaScript", en: "HTML, CSS, JavaScript" }, { id: "React", en: "React" }, { id: "PHP dan Laravel", en: "PHP and Laravel" }, { id: "Flask", en: "Flask" }, { id: "REST API", en: "REST APIs" }] },
+  { nama: { id: "Pengolahan data", en: "Working with data" }, isi: ["Python", "NumPy", "Pandas", "Jupyter"].map((x) => ({ id: x, en: x })) },
+  { nama: { id: "Alat kerja", en: "Tools" }, isi: [{ id: "Git dan GitHub", en: "Git and GitHub" }, { id: "Linux", en: "Linux" }, { id: "Figma", en: "Figma" }, { id: "Postman", en: "Postman" }] },
 ];
 
 export const langkah: { judul: Teks; isi: Teks }[] = [
@@ -88,22 +101,36 @@ export const kontak = [
   { teks: "github.com/DzakiNaufal", href: "https://github.com/DzakiNaufal" },
 ];
 
-type Info = { sql: string; arti: Teks };
+// Skema data. `hasil` dihitung dari daftar proyek di atas, jadi ikut berubah kalau proyeknya berubah.
+type Sel = string | { teks: Teks; ke?: string };
+export type Info = { sql: string; arti: Teks; kolom: string[]; hasil: Sel[][] };
+const judul = (p: Proyek): Sel => ({ teks: p.judul, ke: p.id });
+export const adaTahun = proyek.every((p) => p.tahun);
+
+const gabung: Info = {
+  sql: "SELECT dzakk.id, judul FROM dzakk JOIN proyek ON dzakk_id = dzakk.id;",
+  arti: { id: "Relasi mengerjakan: satu Dzakk mengerjakan banyak Proyek (1 ke N).", en: "The relationship mengerjakan (works on): one Dzakk works on many Projects (1 to N)." },
+  kolom: ["id", "judul"], hasil: proyek.map((p) => ["1", judul(p)]),
+};
 export const awal: Info = {
-  sql: "SELECT * FROM dzakk JOIN proyek ON proyek.dzakk_id = dzakk.id;",
-  arti: {
-    id: "Ini skema data tentang saya. Pilih tabel, kolom, atau relasi untuk melihat artinya. Satu Dzakk mengerjakan banyak Proyek.",
-    en: "This is a data schema of me. Pick a table, column or relationship to see what it means. One Dzakk works on many Projects.",
-  },
+  sql: "SELECT id, judul FROM proyek;",
+  arti: { id: "Pilih tabel, kolom, atau relasi untuk menjalankan query lain.", en: "Pick a table, column or relationship to run another query." },
+  kolom: ["id", "judul"], hasil: proyek.map((p, i) => [String(i + 1), judul(p)]),
 };
 export const simpul: Record<NodeKey, Info> = {
-  dz: { sql: "SELECT * FROM dzakk;", arti: { id: "Tabel Dzakk: mahasiswa D4 TRPL yang fokus pada perancangan basis data dan pengembangan web.", en: "The Dzakk table: a software engineering student focused on database design and web development." } },
-  pr: { sql: "SELECT * FROM proyek;", arti: { id: "Tabel Proyek: karya yang saya kerjakan selama kuliah. Daftarnya ada di bagian Proyek.", en: "The Proyek table: work I’ve done during my studies. It’s listed under Projects." } },
-  rel: { sql: awal.sql, arti: { id: "Relasi mengerjakan: satu Dzakk mengerjakan banyak Proyek (1 ke N).", en: "The relationship mengerjakan (works on): one Dzakk works on many Projects (1 to N)." } },
-  trpl: { sql: "SELECT prodi FROM dzakk;", arti: { id: "D4 TRPL: program studi Teknologi Rekayasa Perangkat Lunak, jenjang D4.", en: "D4 TRPL: Software Engineering Technology, a four-year applied degree." } },
-  db: { sql: "SELECT basis_data FROM dzakk;", arti: { id: "Basis data: diagram ER, normalisasi, dan SQL. Proyek terkait disorot di bagian Proyek.", en: "Databases: ER diagrams, normalization and SQL. Related work is highlighted under Projects." } },
-  web: { sql: "SELECT web FROM dzakk;", arti: { id: "Web: antarmuka dan backend aplikasi web. Proyek terkait disorot di bagian Proyek.", en: "Web: the interface and backend of web apps. Related work is highlighted under Projects." } },
-  judul: { sql: "SELECT judul FROM proyek;", arti: { id: "Kolom judul: nama proyek.", en: "The judul column: the project’s title." } },
-  tahun: { sql: "SELECT tahun FROM proyek;", arti: { id: "Kolom tahun: kapan proyek dikerjakan.", en: "The tahun column: the year the project was done." } },
-  stack: { sql: "SELECT stack FROM proyek;", arti: { id: "Kolom stack: bahasa dan alat yang dipakai di proyek itu.", en: "The stack column: the languages and tools the project uses." } },
+  dz: {
+    sql: "SELECT * FROM dzakk;", kolom: ["id", "prodi", "basis_data", "web"], hasil: [["1", "D4 TRPL", "true", "true"]],
+    arti: { id: "Tabel Dzakk: mahasiswa D4 TRPL yang fokus pada perancangan basis data dan pengembangan web.", en: "The Dzakk table: a software engineering student focused on database design and web development." },
+  },
+  pr: {
+    sql: "SELECT id, judul, stack FROM proyek;", kolom: ["id", "judul", "stack"], hasil: proyek.map((p, i) => [String(i + 1), judul(p), { teks: p.stack }]),
+    arti: { id: "Tabel Proyek: karya yang saya kerjakan selama kuliah.", en: "The Proyek table: work I’ve done during my studies." },
+  },
+  rel: gabung,
+  trpl: { sql: "SELECT prodi FROM dzakk;", kolom: ["prodi"], hasil: [["D4 TRPL"]], arti: { id: "D4 TRPL: program studi Teknologi Rekayasa Perangkat Lunak, jenjang D4.", en: "D4 TRPL: Software Engineering Technology, a four-year applied degree." } },
+  db: { sql: "SELECT basis_data FROM dzakk;", kolom: ["basis_data"], hasil: [["true"]], arti: { id: "Basis data: diagram ER, normalisasi, dan SQL.", en: "Databases: ER diagrams, normalization and SQL." } },
+  web: { sql: "SELECT web FROM dzakk;", kolom: ["web"], hasil: [["true"]], arti: { id: "Web: antarmuka dan backend aplikasi web.", en: "Web: the interface and backend of web apps." } },
+  judul: { sql: "SELECT judul FROM proyek;", kolom: ["judul"], hasil: proyek.map((p) => [judul(p)]), arti: { id: "Kolom judul: nama proyek.", en: "The judul column: the project’s title." } },
+  tahun: { sql: "SELECT judul, tahun FROM proyek;", kolom: ["judul", "tahun"], hasil: proyek.map((p) => [judul(p), String(p.tahun ?? "")]), arti: { id: "Kolom tahun: kapan proyek dikerjakan.", en: "The tahun column: the year the project was done." } },
+  stack: { sql: "SELECT judul, stack FROM proyek;", kolom: ["judul", "stack"], hasil: proyek.map((p) => [judul(p), { teks: p.stack }]), arti: { id: "Kolom stack: bahasa dan alat yang dipakai di proyek itu.", en: "The stack column: the languages and tools the project uses." } },
 };

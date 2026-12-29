@@ -1,8 +1,7 @@
 import { motion } from "motion/react";
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { useBahasa } from "../bahasa";
-import { profil, type Bidang } from "../data/portfolio";
-import { Schema } from "./Schema";
+import { profil } from "../data/portfolio";
 
 const Scene = lazy(() => import("./Scene"));
 const tombol = "inline-flex min-h-11 items-center rounded-lg border px-[18px] text-[0.96rem] font-medium transition-colors";
@@ -22,7 +21,7 @@ const adaWebGL = () => {
   } catch { return false; }
 };
 
-export function Hero({ onBidang }: { onBidang: (b: Bidang | null) => void }) {
+export function Hero() {
   const { t } = useBahasa();
   const [tigaD, setTigaD] = useState<"tunggu" | "siap" | "tidak">("tunggu");
   useEffect(() => setTigaD(adaWebGL() ? "siap" : "tidak"), []);
@@ -50,7 +49,6 @@ export function Hero({ onBidang }: { onBidang: (b: Bidang | null) => void }) {
             </div>
           )}
         </div>
-        <Schema onBidang={onBidang} />
       </div>
     </header>
   );

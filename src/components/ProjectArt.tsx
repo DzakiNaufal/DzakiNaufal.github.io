@@ -107,17 +107,34 @@ const Api = ({ main }: Gerak) => (
   </>
 );
 
-// Proyek baru tanpa ilustrasi tetap tampil, hanya tanpa gambar.
-const gambar: Record<string, (g: Gerak) => ReactNode> = { P1: DiagramER, P2: Kasir, P3: Jadwal, P4: Api };
+/** Tiga lapisan dari adegan 3D di pembuka, disusun dari bawah. */
+const Lapisan = ({ main }: Gerak) => (
+  <>
+    {[0, 1, 2].map((i) => {
+      const y = 152 - i * 44;
+      return (
+        <motion.g key={i} initial={dari(main, { opacity: 0, y: -26 })} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 170, damping: 19, delay: 0.1 + i * 0.22 }}>
+          <path d={`M180 ${y - 34}L276 ${y}L180 ${y + 34}L84 ${y}Z`} className={i === 2 ? sorot : kotak} />
+          {i === 0 && [[180, -14], [152, -4], [208, -4], [180, 6], [124, 0], [236, 0], [152, 10], [208, 10]].map(([x, d]) => <path key={`${x}${d}`} d={`M${x} ${y + d - 4}l11 4-11 4-11-4z`} className={x === 208 && d === 10 ? "fill-acc" : "fill-line"} />)}
+          {i === 1 && <><path d={`M132 ${y}H228M156 ${y - 9}L204 ${y + 9}M204 ${y - 9}L156 ${y + 9}`} className="stroke-line" /><path d={`M180 ${y - 10}l28 10-28 10-28-10z`} className="fill-raise stroke-acc" /></>}
+          {i === 2 && <><path d={`M180 ${y - 26}l74 26-14 5-74-26z`} className="fill-acc/50" /><path d={`M150 ${y - 12}l52 18-22 8-52-18z`} className="fill-bg stroke-acc" /></>}
+        </motion.g>
+      );
+    })}
+  </>
+);
 
-export function ProjectArt({ id }: { id: string }) {
+// Proyek baru tanpa ilustrasi tetap tampil, hanya tanpa gambar.
+const gambar: Record<string, (g: Gerak) => ReactNode> = { P1: DiagramER, P2: Kasir, P3: Jadwal, P4: Api, P5: Lapisan };
+
+export function ProjectArt({ id, lebar = false }: { id: string; lebar?: boolean }) {
   const [main, setMain] = useState(0);
   const Gambar = gambar[id];
   if (!Gambar) return null;
   const putar = () => setMain((n) => n + 1);
   return (
     <motion.svg viewBox="0 0 360 210" aria-hidden onViewportEnter={putar} viewport={{ once: true, amount: 0.6 }} onPointerEnter={(e) => e.pointerType === "mouse" && putar()} onTap={putar}
-      className="block h-auto w-full border-b border-rule bg-bg">
+      className={`block h-auto w-full border-b border-rule bg-bg ${lebar ? "min-[680px]:h-full min-[680px]:border-r min-[680px]:border-b-0" : ""}`}>
       <Gambar key={main} main={main} />
     </motion.svg>
   );
