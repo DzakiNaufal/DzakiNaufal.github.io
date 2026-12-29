@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sometype Mono";
+  src: url("@fontsource-variable/sometype-mono/files/sometype-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Gelap sebagai bawaan. Biru hanya untuk relasi dan hal yang sedang dipilih. */
+:root {
+  color-scheme: dark;
+  --bg: #1e2023; --sunk: #17191b; --ink: #eceef0; --muted: #a8adb5;
+  --rule: #3a3e44; --acc: #7aa2ff; --on-acc: #10182b;
+  --entitas: #f1f2f3; --on-entitas: #17191b;
+  --atribut: #43484f; --on-atribut: #f1f2f3; --batang: #8a9099;
+}
+:root[data-mode="terang"] {
+  color-scheme: light;
+  --bg: #e4e6e8; --sunk: #d6d9dc; --ink: #17191b; --muted: #50565e;
+  --rule: #b9bec4; --acc: #2b5bd7; --on-acc: #ffffff;
+  --entitas: #1b1d20; --on-entitas: #f4f5f6;
+  --atribut: #fafbfb; --on-atribut: #17191b; --batang: #7b818a;
+}
+
+@theme inline {
+  --font-sans: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "Sometype Mono", ui-monospace, Menlo, monospace;
+  --color-bg: var(--bg); --color-sunk: var(--sunk); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-rule: var(--rule); --color-acc: var(--acc); --color-on-acc: var(--on-acc);
+}
+
+@layer base {
+  html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px)); }
+  body { @apply bg-bg text-ink font-sans text-[1.0625rem] leading-[1.55] antialiased; overflow-x: clip; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility shell { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-10; }
+@utility judul-besar { @apply text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.025em] text-balance; }
+@utility tautan { @apply underline decoration-rule decoration-2 underline-offset-[5px] transition-colors hover:decoration-acc; }
+@utility isian { @apply mt-1 block h-12 w-full border-b-2 border-ink bg-transparent outline-none focus:border-acc; }
+/* Tepi sobek struk */
+@utility sobek {
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 8px repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat;
+}

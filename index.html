@@ -1,25 +1,17 @@
-<!DOCTYPE html>
-<html lang="id" data-theme="light">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dzaki Naufal — Software Engineer</title>
-    <meta name="description" content="Portofolio rekayasa perangkat lunak, pemrograman Python, dan eksplorasi antarmuka modern." />
-    <meta name="theme-color" content="#faf8f1" />
-    <script>
-      (function() {
-        try {
-          var saved = localStorage.getItem('dzakk-p2-theme');
-          var theme = saved === 'dark' ? 'dark' : 'light';
-          document.documentElement.dataset.theme = theme;
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#191916' : '#faf8f1');
-        } catch (e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Dzaki Naufal</title>
+<meta name="claude:search" content="Portofolio pribadi Dzaki Naufal (Dzakk), mahasiswa D4 Teknologi Rekayasa Perangkat Lunak. Pembukanya diagram ER notasi Chen berbentuk 3D yang bisa ditarik dan disentuh. Tiap proyek punya demo yang bisa dicoba: diagram entitas, kasir, jadwal ruang, dan pencarian API. Latar abu grafit gelap dengan aksen biru, dalam bahasa Indonesia dan Inggris. Portfolio website, CV online." />
+<meta name="description" content="Portofolio Dzaki Naufal, mahasiswa D4 Teknologi Rekayasa Perangkat Lunak. Perancangan basis data dan pengembangan web." />
+<meta name="theme-color" content="#1e2023" />
+<link rel="icon" href="/avatar.jpg" type="image/jpeg" />
+<script>try{if(localStorage.getItem("dzakk-p2-theme")==="light"){document.documentElement.dataset.mode="terang";document.querySelector('meta[name="theme-color"]').content="#e4e6e8"}}catch(e){}</script>
+</head>
+<body>
+<div id="root"><!--app--></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
 </html>
