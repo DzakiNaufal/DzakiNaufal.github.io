@@ -61,6 +61,12 @@
   }
 }
 
+/* Gambar proyek yang diperbesar */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.perbesar { opacity: 1; scale: 1; transition: opacity 0.2s, scale 0.25s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.perbesar::backdrop { background: rgb(5 6 8 / 0.8); }
+@starting-style { .perbesar[open] { opacity: 0; scale: 0.97; } }
+
 @utility shell { @apply mx-auto w-full max-w-[1168px] px-5 sm:px-6; }
 @utility heading { @apply text-[clamp(1.9rem,4.4vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.035em]; }
 @utility no-bar { scrollbar-width: none; }

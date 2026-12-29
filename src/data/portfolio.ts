@@ -95,8 +95,8 @@ export const proyek: Proyek[] = [
     id: "P5", bidang: ["db", "web"],
     judul: { id: "Aplikasi kasir web", en: "Web point of sale" },
     deskripsi: {
-      id: "Implementasi skema transaksi di atas: login pengguna, pencatatan transaksi beserta item, dan riwayat penjualan.",
-      en: "The transaction schema above, implemented: user login, recording transactions with their items, and sales history.",
+      id: "Rancangan basis data transaksi yang diwujudkan jadi aplikasi: login pengguna, pencatatan transaksi beserta itemnya, dan riwayat penjualan.",
+      en: "The transaction database design turned into an app: user login, recording transactions with their items, and sales history.",
     },
     stack: { id: "Laravel, MySQL", en: "Laravel, MySQL" },
   },

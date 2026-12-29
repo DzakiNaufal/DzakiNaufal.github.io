@@ -42,9 +42,9 @@ export default function App() {
       <Hero />
       <main className="shell grid grid-cols-[minmax(0,1fr)] gap-[clamp(72px,10vw,128px)] py-[clamp(64px,9vw,112px)]">
         <Projects />
-        <Schema />
         <About />
         <Skills />
+        <Schema />
         <Process />
         <Contact />
       </main>

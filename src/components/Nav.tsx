@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useBahasa } from "../bahasa";
 import { kontak, menu } from "../data/portfolio";
@@ -27,7 +27,8 @@ export function Nav({ onBahasa }: { onBahasa: () => void }) {
   const [turun, setTurun] = useState(false);
   const [terang, setTerang] = useState(false);
   const tombolMenu = useRef<HTMLButtonElement>(null);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  const maju = useSpring(scrollYProgress, { stiffness: 420, damping: 48, restDelta: 0.0005 });
   useMotionValueEvent(scrollY, "change", (y) => setTurun(y > 12));
 
   useEffect(() => {
@@ -91,6 +92,9 @@ export function Nav({ onBahasa }: { onBahasa: () => void }) {
           </button>
         </div>
       </div>
+
+      {/* Garis kemajuan: seberapa jauh halaman sudah dibaca. */}
+      <motion.div aria-hidden className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-acc" style={{ scaleX: maju }} />
 
       <AnimatePresence>
         {buka && (
