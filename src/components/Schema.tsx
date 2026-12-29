@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useBahasa } from "../bahasa";
-import { adaTahun, awal, simpul, type NodeKey } from "../data/portfolio";
+import { adaTahun, awal, nama, simpul, type NodeKey } from "../data/portfolio";
 
 type Kawat = { garis: string; ujung: string; rel: [number, number]; satu: [number, number]; banyak: [number, number] };
 
@@ -34,7 +34,7 @@ function ukur(can: HTMLElement, rel: HTMLElement): Kawat {
 }
 
 export function Schema() {
-  const { t } = useBahasa();
+  const { bahasa, t } = useBahasa();
   const [pilih, setPilih] = useState<NodeKey | null>(null);
   const [kawat, setKawat] = useState<Kawat | null>(null);
   const can = useRef<HTMLDivElement>(null);
@@ -48,7 +48,7 @@ export function Schema() {
     const ro = new ResizeObserver(hitung);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [bahasa]); // lebar nama relasi ikut bahasanya
 
   const klik = (k: NodeKey) => setPilih(k);
   const Judul = ({ k, children }: { k: NodeKey; children: ReactNode }) => (
@@ -91,23 +91,23 @@ export function Schema() {
           <div data-u="dzakk" className={`${tabel} relative w-[76%] @min-[540px]:w-auto`}>
             {Judul({ k: "dz", children: "Dzakk" })}
             {kunci("pk", "id", "PK")}
-            {kolom("trpl", "prodi", "D4 TRPL")}
-            {kolom("db", "basis_data", "true")}
+            {kolom("trpl", t(nama.prodi), t(nama.trpl))}
+            {kolom("db", t(nama.db), "true")}
             {kolom("web", "web", "true")}
             {kolom("ai", "ai", "true")}
             {kolom("iot", "iot", "true")}
           </div>
           <button ref={rel} type="button" aria-pressed={pilih === "rel"} onClick={() => klik("rel")}
             style={kawat ? { left: kawat.rel[0], top: kawat.rel[1] } : { visibility: "hidden" }}
-            className="absolute min-h-10 -translate-1/2 rounded-[10px] border border-line bg-card px-3 text-[0.88rem] transition-colors hover:border-ink aria-pressed:border-acc aria-pressed:text-acc">
-            mengerjakan
+            className="absolute min-h-10 -translate-1/2 whitespace-nowrap rounded-[10px] border border-line bg-card px-3 text-[0.88rem] transition-colors hover:border-ink aria-pressed:border-acc aria-pressed:text-acc">
+            {t(nama.rel)}
           </button>
           <div data-u="proyek" className={`${tabel} relative mt-[84px] ml-auto w-[76%] @min-[540px]:col-start-3 @min-[540px]:mt-14 @min-[540px]:w-full`}>
-            {Judul({ k: "pr", children: "Proyek" })}
+            {Judul({ k: "pr", children: t(nama.proyek) })}
             {kunci(undefined, "id", "PK")}
             {kunci("fk", "dzakk_id", "FK")}
-            {kolom("judul", "judul", "text")}
-            {adaTahun && kolom("tahun", "tahun", "year")}
+            {kolom("judul", t(nama.judul), "text")}
+            {adaTahun && kolom("tahun", t(nama.tahun), "year")}
             {kolom("stack", "stack", "text")}
           </div>
         </div>
@@ -117,7 +117,7 @@ export function Schema() {
         <div className="min-h-[10.6em] border-b min-[960px]:min-h-[9.2em] border-rule px-[clamp(18px,2.4vw,28px)] py-[18px]">
           <p className="mb-1.5 text-[0.86rem] text-muted">Query</p>
           <Ganti k={pilih}>
-            <code className="block font-mono text-[0.9rem] leading-relaxed wrap-anywhere text-acc">{info.sql}</code>
+            <code className="block font-mono text-[0.9rem] leading-relaxed wrap-anywhere text-acc">{t(info.sql)}</code>
             <p className="mt-2 text-pretty text-muted">{t(info.arti)}</p>
           </Ganti>
         </div>
@@ -126,7 +126,7 @@ export function Schema() {
           <div className="min-h-[17.5em]">
             <Ganti k={pilih}>
               <table className="w-full text-left text-[0.92rem]">
-                <thead><tr>{info.kolom.map((k) => <th key={k} scope="col" className="border-b border-rule py-1.5 pr-2.5 sm:pr-4 font-mono text-[0.82rem] font-normal text-muted last:pr-0 sm:last:pr-0">{k}</th>)}</tr></thead>
+                <thead><tr>{info.kolom.map((k) => <th key={k.id} scope="col" className="border-b border-rule py-1.5 pr-2.5 sm:pr-4 font-mono text-[0.82rem] font-normal text-muted last:pr-0 sm:last:pr-0">{t(k)}</th>)}</tr></thead>
                 <tbody>
                   {info.hasil.map((baris, i) => (
                     <motion.tr key={i} initial={pilih ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ delay: i * 0.05, duration: 0.18 }} className="border-b border-rule/60 align-baseline last:border-0">

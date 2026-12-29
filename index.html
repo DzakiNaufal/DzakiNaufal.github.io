@@ -20,6 +20,13 @@
 <link rel="icon" href="/logo.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>try{if(localStorage.getItem("dzakk-p2-theme")==="light"){document.documentElement.dataset.mode="terang";document.querySelector('meta[name="theme-color"]').content="#fbfbfc"}}catch(e){}</script>
+<style>.ganti-bahasa #root{visibility:hidden}</style>
+<script>
+// HTML awal berbahasa Indonesia. Pengunjung lain menunggu teks Inggrisnya siap, supaya tidak sempat melihat bahasa yang salah.
+(function(){var b=null;try{b=localStorage.getItem("dzakk-p2-lang")}catch(e){}
+if(b!=="id"&&b!=="en")b=/^(id|in)\b/i.test(navigator.language||"id")?"id":"en";
+if(b==="en"){var c=document.documentElement.classList;c.add("ganti-bahasa");setTimeout(function(){c.remove("ganti-bahasa")},3000)}})()
+</script>
 </head>
 <body>
 <div id="root"><!--app--></div>

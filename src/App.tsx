@@ -1,5 +1,5 @@
 import { MotionConfig } from "motion/react";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { KonteksBahasa } from "./bahasa";
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
@@ -22,8 +22,13 @@ function bahasaAwal(): Bahasa {
 
 export default function App() {
   const [bahasa, setBahasa] = useState<Bahasa>("id");
-  useEffect(() => setBahasa(bahasaAwal()), []);
-  useEffect(() => { document.documentElement.lang = bahasa; }, [bahasa]);
+  useLayoutEffect(() => setBahasa(bahasaAwal()), []);
+  useLayoutEffect(() => {
+    const el = document.documentElement;
+    el.lang = bahasa;
+    document.title = bahasa === "id" ? "Dzakk – Portofolio" : "Dzakk – Portfolio";
+    if (bahasa === bahasaAwal()) el.classList.remove("ganti-bahasa"); // dipasang di index.html
+  }, [bahasa]);
   const ganti = () => {
     const b = bahasa === "id" ? "en" : "id";
     setBahasa(b);

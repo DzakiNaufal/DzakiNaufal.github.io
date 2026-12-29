@@ -77,7 +77,7 @@ export const proyek: Proyek[] = [
     judul: { id: "VeloKas", en: "VeloKas" },
     deskripsi: {
       id: "Pencatat keuangan pribadi yang berjalan di laptop sendiri. Transaksi dicatat dari web, atau lewat chat Telegram yang masih saya uji. AI-nya bisa memakai model lokal di GPU 4 GB, jadi datanya tidak perlu keluar dari laptop.",
-      en: "A personal finance tracker that runs on my own laptop. Transactions go in from the web, or through a Telegram chat I’m still testing. Its AI can use a local model on a 4 GB GPU, so the data never has to leave the laptop.",
+      en: "A personal finance tracker that runs on my own laptop. Transactions go in from the web, or through a Telegram chat I’m still testing. Its AI can use a local model on a 4 GB GPU, so the data never has to leave the laptop. The interface is in Indonesian.",
     },
     peran: { id: "Proyek pribadi, saya kerjakan sendiri.", en: "A personal project, built on my own." },
     stack: { id: "Python, FastAPI, SQLite, React, Ollama", en: "Python, FastAPI, SQLite, React, Ollama" },
@@ -87,7 +87,7 @@ export const proyek: Proyek[] = [
     judul: { id: "Perancangan basis data transaksi", en: "Transaction database design" },
     deskripsi: {
       id: "Diagram ER notasi Chen untuk User, Transaction, dan TransactionItems. Relasi diberi nama dalam bahasa Indonesia dan setiap kunci primer serta kunci asing ditandai.",
-      en: "An ER diagram in Chen notation for User, Transaction and TransactionItems. Relationships are named in Indonesian, and every primary and foreign key is marked.",
+      en: "An ER diagram in Chen notation for User, Transaction and TransactionItems. Every relationship is named, and every primary and foreign key is marked.",
     },
     stack: { id: "Notasi Chen, SVG", en: "Chen notation, SVG" },
   },
@@ -148,37 +148,50 @@ export const kontak = [
 
 // Skema data. `hasil` dihitung dari daftar proyek di atas, jadi ikut berubah kalau proyeknya berubah.
 type Sel = string | { teks: Teks; ke?: string };
-export type Info = { sql: string; arti: Teks; kolom: string[]; hasil: Sel[][] };
+export type Info = { sql: Teks; arti: Teks; kolom: Teks[]; hasil: Sel[][] };
 const lima = proyek.slice(0, 5);
 const judul = (p: Proyek): Sel => ({ teks: p.judul, ke: p.id });
 export const adaTahun = proyek.every((p) => p.tahun);
 
-const gabung: Info = {
-  sql: "SELECT dzakk.id, judul FROM dzakk JOIN proyek ON dzakk_id = dzakk.id LIMIT 5;",
-  arti: { id: "Relasi mengerjakan: satu Dzakk mengerjakan banyak Proyek (1 ke N).", en: "The relationship mengerjakan (works on): one Dzakk works on many Projects (1 to N)." },
-  kolom: ["id", "judul"], hasil: lima.map((p) => ["1", judul(p)]),
-};
+const sama = (x: string): Teks => ({ id: x, en: x });
+/** Nama tabel, relasi, dan kolom di skema. */
+export const nama = {
+  proyek: { id: "Proyek", en: "Projects" }, rel: { id: "mengerjakan", en: "works on" },
+  id: sama("id"), prodi: { id: "prodi", en: "major" }, db: { id: "basis_data", en: "databases" }, web: sama("web"), ai: sama("ai"), iot: sama("iot"),
+  judul: { id: "judul", en: "title" }, tahun: { id: "tahun", en: "year" }, stack: sama("stack"),
+  trpl: { id: "D4 TRPL", en: "Software Eng." },
+} satisfies Record<string, Teks>;
+const daftar = lima.map((p, i) => [String(i + 1), judul(p)]);
+
 export const awal: Info = {
-  sql: "SELECT id, judul FROM proyek LIMIT 5;",
+  sql: { id: "SELECT id, judul FROM proyek LIMIT 5;", en: "SELECT id, title FROM projects LIMIT 5;" },
   arti: { id: "Pilih tabel, kolom, atau relasi untuk menjalankan query lain.", en: "Pick a table, column or relationship to run another query." },
-  kolom: ["id", "judul"], hasil: lima.map((p, i) => [String(i + 1), judul(p)]),
+  kolom: [nama.id, nama.judul], hasil: daftar,
 };
+const minat = (k: "web" | "ai" | "iot", arti: Teks): Info => ({ sql: sama(`SELECT ${k} FROM dzakk;`), kolom: [nama[k]], hasil: [["true"]], arti });
 export const simpul: Record<NodeKey, Info> = {
   dz: {
-    sql: "SELECT * FROM dzakk;", kolom: ["id", "prodi", "basis_data", "web", "ai", "iot"], hasil: [["1", "D4 TRPL", "true", "true", "true", "true"]],
+    sql: sama("SELECT * FROM dzakk;"), kolom: [nama.id, nama.prodi, nama.db, nama.web, nama.ai, nama.iot], hasil: [["1", { teks: nama.trpl }, "true", "true", "true", "true"]],
     arti: { id: "Tabel Dzakk: mahasiswa D4 TRPL yang fokus pada basis data dan web, serta suka ngulik AI dan IoT.", en: "The Dzakk table: a software engineering student focused on databases and the web, who likes tinkering with AI and IoT." },
   },
   pr: {
-    sql: "SELECT id, judul, stack FROM proyek LIMIT 5;", kolom: ["id", "judul", "stack"], hasil: lima.map((p, i) => [String(i + 1), judul(p), { teks: p.stack }]),
-    arti: { id: "Tabel Proyek: karya yang saya kerjakan selama kuliah.", en: "The Proyek table: work I’ve done during my studies." },
+    sql: { id: "SELECT id, judul, stack FROM proyek LIMIT 5;", en: "SELECT id, title, stack FROM projects LIMIT 5;" }, kolom: [nama.id, nama.judul, nama.stack], hasil: lima.map((p, i) => [String(i + 1), judul(p), { teks: p.stack }]),
+    arti: { id: "Tabel Proyek: karya yang saya kerjakan selama kuliah.", en: "The Projects table: work I’ve done during my studies." },
   },
-  rel: gabung,
-  trpl: { sql: "SELECT prodi FROM dzakk;", kolom: ["prodi"], hasil: [["D4 TRPL"]], arti: { id: "D4 TRPL: program studi Teknologi Rekayasa Perangkat Lunak, jenjang D4.", en: "D4 TRPL: Software Engineering Technology, a four-year applied degree." } },
-  db: { sql: "SELECT basis_data FROM dzakk;", kolom: ["basis_data"], hasil: [["true"]], arti: { id: "Basis data: diagram ER, normalisasi, dan SQL.", en: "Databases: ER diagrams, normalization and SQL." } },
-  web: { sql: "SELECT web FROM dzakk;", kolom: ["web"], hasil: [["true"]], arti: { id: "Web: antarmuka dan backend aplikasi web.", en: "Web: the interface and backend of web apps." } },
-  ai: { sql: "SELECT ai FROM dzakk;", kolom: ["ai"], hasil: [["true"]], arti: { id: "AI: mengulik model lokal dan melakukan fine-tuning.", en: "AI: working with local models and fine-tuning them." } },
-  iot: { sql: "SELECT iot FROM dzakk;", kolom: ["iot"], hasil: [["true"]], arti: { id: "IoT: bidang lain yang suka saya ulik.", en: "IoT: another thing I like tinkering with." } },
-  judul: { sql: "SELECT judul FROM proyek LIMIT 5;", kolom: ["judul"], hasil: lima.map((p) => [judul(p)]), arti: { id: "Kolom judul: nama proyek.", en: "The judul column: the project’s title." } },
-  tahun: { sql: "SELECT judul, tahun FROM proyek LIMIT 5;", kolom: ["judul", "tahun"], hasil: lima.map((p) => [judul(p), String(p.tahun ?? "")]), arti: { id: "Kolom tahun: kapan proyek dikerjakan.", en: "The tahun column: the year the project was done." } },
-  stack: { sql: "SELECT judul, stack FROM proyek LIMIT 5;", kolom: ["judul", "stack"], hasil: lima.map((p) => [judul(p), { teks: p.stack }]), arti: { id: "Kolom stack: bahasa dan alat yang dipakai di proyek itu.", en: "The stack column: the languages and tools the project uses." } },
+  rel: {
+    sql: { id: "SELECT dzakk.id, judul FROM dzakk JOIN proyek ON dzakk_id = dzakk.id LIMIT 5;", en: "SELECT dzakk.id, title FROM dzakk JOIN projects ON dzakk_id = dzakk.id LIMIT 5;" },
+    arti: { id: "Relasi mengerjakan: satu Dzakk mengerjakan banyak Proyek (1 ke N).", en: "The relationship: one Dzakk works on many Projects (1 to N)." },
+    kolom: [nama.id, nama.judul], hasil: lima.map((p) => ["1", judul(p)]),
+  },
+  trpl: {
+    sql: { id: "SELECT prodi FROM dzakk;", en: "SELECT major FROM dzakk;" }, kolom: [nama.prodi], hasil: [[{ teks: nama.trpl }]],
+    arti: { id: "D4 TRPL: program studi Teknologi Rekayasa Perangkat Lunak, jenjang D4.", en: "Software Engineering Technology, a four-year applied degree." },
+  },
+  db: { sql: { id: "SELECT basis_data FROM dzakk;", en: "SELECT databases FROM dzakk;" }, kolom: [nama.db], hasil: [["true"]], arti: { id: "Basis data: diagram ER, normalisasi, dan SQL.", en: "Databases: ER diagrams, normalization and SQL." } },
+  web: minat("web", { id: "Web: antarmuka dan backend aplikasi web.", en: "Web: the interface and backend of web apps." }),
+  ai: minat("ai", { id: "AI: mengulik model lokal dan melakukan fine-tuning.", en: "AI: working with local models and fine-tuning them." }),
+  iot: minat("iot", { id: "IoT: bidang lain yang suka saya ulik.", en: "IoT: another thing I like tinkering with." }),
+  judul: { sql: { id: "SELECT judul FROM proyek LIMIT 5;", en: "SELECT title FROM projects LIMIT 5;" }, kolom: [nama.judul], hasil: lima.map((p) => [judul(p)]), arti: { id: "Kolom judul: nama proyek.", en: "The title column: the project’s name." } },
+  tahun: { sql: { id: "SELECT judul, tahun FROM proyek LIMIT 5;", en: "SELECT title, year FROM projects LIMIT 5;" }, kolom: [nama.judul, nama.tahun], hasil: lima.map((p) => [judul(p), String(p.tahun ?? "")]), arti: { id: "Kolom tahun: kapan proyek dikerjakan.", en: "The year column: when the project was done." } },
+  stack: { sql: { id: "SELECT judul, stack FROM proyek LIMIT 5;", en: "SELECT title, stack FROM projects LIMIT 5;" }, kolom: [nama.judul, nama.stack], hasil: lima.map((p) => [judul(p), { teks: p.stack }]), arti: { id: "Kolom stack: bahasa dan alat yang dipakai di proyek itu.", en: "The stack column: the languages and tools the project uses." } },
 };

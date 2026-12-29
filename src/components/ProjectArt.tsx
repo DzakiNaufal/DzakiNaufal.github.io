@@ -30,18 +30,21 @@ const Slot = ({ x, y, w, c = kotak }: { x: number; y: number; w: number; c?: str
 type Gerak = { main: number };
 const dari = <V,>(main: number, v: V) => (main ? v : false);
 
-const DiagramER = ({ main }: Gerak) => (
+const DiagramER = ({ main }: Gerak) => {
+  const { t } = useBahasa();
+  return (
   <>
     {["M66 70V104", "M104 50H200", "M255 70V140", "M176 160H134"].map((d, i) => (
       <motion.path key={d} d={d} className="fill-none stroke-line" initial={dari(main, { pathLength: 0 })} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: i * 0.22 }} />
     ))}
-    <Relasi x={152} y={50}>melakukan</Relasi><Relasi x={255} y={105}>memuat</Relasi>
+    <Relasi x={152} y={50}>{t({ id: "melakukan", en: "makes" })}</Relasi><Relasi x={255} y={105}>{t({ id: "memuat", en: "contains" })}</Relasi>
     <Entitas x={28} y={30} w={76}>User</Entitas>
     <Entitas x={200} y={30} w={110}>Transaction</Entitas>
     <Entitas x={176} y={140} w={150}>TransactionItems</Entitas>
     <Atribut x={66} y={112} /><Atribut x={104} y={160} />
   </>
-);
+  );
+};
 
 const Kasir = ({ main }: Gerak) => {
   const pesan = [[4, 44], [0, 34], [1, 50]];
@@ -95,9 +98,12 @@ const Jadwal = ({ main }: Gerak) => {
   );
 };
 
-const Api = ({ main }: Gerak) => (
+const Api = ({ main }: Gerak) => {
+  const { t } = useBahasa();
+  const alamat = t({ id: "/catatan", en: "/notes" });
+  return (
   <>
-    {[["POST", "/catatan", "201"], ["GET", "/catatan?cari=", "200"], ["PUT", "/catatan/{id}", "200"]].map(([m, p, s], i) => (
+    {[["POST", alamat, "201"], ["GET", alamat + t({ id: "?cari=", en: "?search=" }), "200"], ["PUT", `${alamat}/{id}`, "200"]].map(([m, p, s], i) => (
       <g key={m}>
         <rect x={28} y={27 + i * 58} width={304} height={40} rx={8} className={kotak} />
         <M x={42} y={47 + i * 58} c="fill-acc">{m}</M><M x={92} y={47 + i * 58}>{p}</M>
@@ -105,7 +111,8 @@ const Api = ({ main }: Gerak) => (
       </g>
     ))}
   </>
-);
+  );
+};
 
 /** Tiga lapisan dari adegan 3D di pembuka, disusun dari bawah. */
 const Lapisan = ({ main }: Gerak) => (

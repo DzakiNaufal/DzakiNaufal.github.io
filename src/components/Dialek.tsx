@@ -12,12 +12,13 @@ const dialek = [
 ];
 
 export function Dialek() {
-  const { t } = useBahasa();
+  const { bahasa, t } = useBahasa();
   const [i, setI] = useState(0);
   return (
     <div className="border-t border-rule p-[clamp(18px,2.4vw,30px)]">
       <p className="text-[0.88rem] text-muted">{t({ id: "Contoh dari data latihnya, bahasa Indonesia ke bahasa Minang", en: "A sample from the training data, Indonesian to Minang" })}</p>
       <p className="mt-2 max-w-[70ch] text-pretty" lang="id">{asal}</p>
+      {bahasa === "en" && <p className="mt-1.5 max-w-[70ch] text-[0.97rem] text-pretty text-muted">In English: Malin Kundang says goodbye to his mother before sailing off to seek knowledge and a living.</p>}
       <div role="group" aria-label={t({ id: "Pilih dialek", en: "Choose a dialect" })} className="mt-4 flex flex-wrap gap-x-3.5 sm:gap-x-5">
         {dialek.map(([n], j) => (
           <button key={n} type="button" aria-pressed={i === j} onClick={() => setI(j)}

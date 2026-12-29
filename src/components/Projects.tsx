@@ -1,7 +1,9 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import kabaai from "../assets/kabaai.webp";
+import reccaGelapEn from "../assets/recca-gelap-en.webp";
 import reccaGelap from "../assets/recca-gelap.webp";
+import reccaTerangEn from "../assets/recca-terang-en.webp";
 import reccaTerang from "../assets/recca-terang.webp";
 import velokasGelap from "../assets/velokas-gelap.webp";
 import velokasTerang from "../assets/velokas-terang.webp";
@@ -18,11 +20,11 @@ const saringan: [Bidang | null, Teks][] = [
 const utama = proyek.filter((p) => p.peran);
 const lain = proyek.filter((p) => !p.peran);
 
-type Gambar = { gelap: string; terang?: string; w: number; h: number; alt: Teks };
+type Gambar = { gelap: Teks; terang?: Teks; w: number; h: number; alt: Teks };
 const gambar: Record<string, Gambar> = {
-  P1: { gelap: kabaai, w: 1200, h: 562, alt: { id: "Tujuh tokoh animasi KabaAI berbusana Minang di depan rumah gadang", en: "Seven KabaAI animated characters in Minang dress in front of a rumah gadang" } },
-  P2: { gelap: reccaGelap, terang: reccaTerang, w: 1120, h: 665, alt: { id: "Halaman utama Recca dengan daftar produk", en: "Recca’s home page with its product list" } },
-  P3: { gelap: velokasGelap, terang: velokasTerang, w: 1120, h: 665, alt: { id: "Rekap saldo dan transaksi di VeloKas, memakai data contoh", en: "VeloKas balance and transaction summary, with sample data" } },
+  P1: { gelap: { id: kabaai, en: kabaai }, w: 1200, h: 562, alt: { id: "Tujuh tokoh animasi KabaAI berbusana Minang di depan rumah gadang", en: "Seven KabaAI animated characters in Minang dress in front of a rumah gadang" } },
+  P2: { gelap: { id: reccaGelap, en: reccaGelapEn }, terang: { id: reccaTerang, en: reccaTerangEn }, w: 1120, h: 665, alt: { id: "Halaman utama Recca dengan daftar produk", en: "Recca’s home page with its product list" } },
+  P3: { gelap: { id: velokasGelap, en: velokasGelap }, terang: { id: velokasTerang, en: velokasTerang }, w: 1120, h: 665, alt: { id: "Rekap saldo dan transaksi di VeloKas, memakai data contoh", en: "VeloKas balance and transaction summary, in Indonesian, with sample data" } },
 };
 
 function Cuplikan({ id, className = "" }: { id: string; className?: string }) {
@@ -30,7 +32,7 @@ function Cuplikan({ id, className = "" }: { id: string; className?: string }) {
   const g = gambar[id];
   if (!g) return null;
   const img = (src: string, c: string) => <img src={src} width={g.w} height={g.h} alt={t(g.alt)} loading="lazy" className={`h-auto w-full object-cover ${c} ${className}`} />;
-  return <>{img(g.gelap, g.terang ? "terang:hidden" : "")}{g.terang && img(g.terang, "hidden terang:block")}</>;
+  return <>{img(t(g.gelap), g.terang ? "terang:hidden" : "")}{g.terang && img(t(g.terang), "hidden terang:block")}</>;
 }
 
 function Tautan({ p }: { p: Proyek }) {
