@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant terang (&:where([data-mode="terang"] *));
 
 @font-face {
   font-family: "Geist";

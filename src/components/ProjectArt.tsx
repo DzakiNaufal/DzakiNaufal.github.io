@@ -125,16 +125,16 @@ const Lapisan = ({ main }: Gerak) => (
 );
 
 // Proyek baru tanpa ilustrasi tetap tampil, hanya tanpa gambar.
-const gambar: Record<string, (g: Gerak) => ReactNode> = { P1: DiagramER, P2: Kasir, P3: Jadwal, P4: Api, P5: Lapisan };
+const gambar: Record<string, (g: Gerak) => ReactNode> = { P4: DiagramER, P5: Kasir, P6: Jadwal, P7: Api, P8: Lapisan };
 
-export function ProjectArt({ id, lebar = false }: { id: string; lebar?: boolean }) {
+export function ProjectArt({ id }: { id: string }) {
   const [main, setMain] = useState(0);
   const Gambar = gambar[id];
   if (!Gambar) return null;
   const putar = () => setMain((n) => n + 1);
   return (
     <motion.svg viewBox="0 0 360 210" aria-hidden onViewportEnter={putar} viewport={{ once: true, amount: 0.6 }} onPointerEnter={(e) => e.pointerType === "mouse" && putar()} onTap={putar}
-      className={`block h-auto w-full border-b border-rule bg-bg ${lebar ? "min-[680px]:h-full min-[680px]:border-r min-[680px]:border-b-0" : ""}`}>
+      className="block h-auto w-full rounded-xl border border-rule bg-bg">
       <Gambar key={main} main={main} />
     </motion.svg>
   );

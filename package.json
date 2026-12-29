@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "build:satu": "tsc --noEmit && vite build --mode satu && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs dist-satu"
+    "build:satu": "tsc --noEmit && vite build --mode satu && vite build --mode satu --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs dist-satu"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^6.0.1",
