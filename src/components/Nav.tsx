@@ -104,7 +104,7 @@ export function Nav({ onBahasa }: { onBahasa: () => void }) {
               ))}
             </ul>
             <div className="shell pt-6">
-              {kontak.map((k) => <a key={k.href} href={k.href} className="flex min-h-11 items-center text-muted">{k.teks}</a>)}
+              {kontak.map((k) => <a key={k.href} href={k.href} className="flex min-h-11 items-center text-muted">{k.nama === "Instagram" ? `Instagram ${k.teks}` : k.teks}</a>)}
             </div>
           </motion.div>
         )}

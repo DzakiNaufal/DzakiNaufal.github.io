@@ -139,8 +139,10 @@ export const langkah: { judul: Teks; isi: Teks }[] = [
 ];
 
 export const kontak = [
-  { teks: "dzakinaufal976@gmail.com", href: "mailto:dzakinaufal976@gmail.com" },
-  { teks: "github.com/DzakiNaufal", href: "https://github.com/DzakiNaufal" },
+  { nama: "Email", teks: "dzakinaufal976@gmail.com", href: "mailto:dzakinaufal976@gmail.com" },
+  { nama: "LinkedIn", teks: "linkedin.com/in/dzakinaufal14", href: "https://www.linkedin.com/in/dzakinaufal14" },
+  { nama: "GitHub", teks: "github.com/DzakiNaufal", href: "https://github.com/DzakiNaufal" },
+  { nama: "Instagram", teks: "@dzaakk1", href: "https://www.instagram.com/dzaakk1" },
 ];
 
 // Skema data. `hasil` dihitung dari daftar proyek di atas, jadi ikut berubah kalau proyeknya berubah.
