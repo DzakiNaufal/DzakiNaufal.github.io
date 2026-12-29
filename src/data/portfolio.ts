@@ -7,25 +7,26 @@ export type NodeKey = "dz" | "pr" | "rel" | "trpl" | "db" | "web" | "ai" | "iot"
 export const profil = {
   nama: "Dzakk",
   ringkas: {
-    id: "Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak. Saya mulai dari rancangan datanya, lalu membangun aplikasinya.",
-    en: "Software engineering student. I start with the data design, then build the app.",
+    id: "Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak. Saya membuat aplikasi web dan mengulik AI, dari fine-tuning sampai model lokal.",
+    en: "Software engineering student. I build web apps and tinker with AI, from fine-tuning to local models.",
   } as Teks,
+  // Baris pertama tampil besar. Tautan ke kartu proyek ditulis [nama](#id).
   tentang: [
     {
       id: "Saya mahasiswa IT yang suka ngulik banyak hal, apalagi AI dan IoT.",
       en: "I’m an IT student who likes to tinker with all sorts of things, above all AI and IoT.",
     },
     {
-      id: "Di Tekinfo Hackathon 2026, saya melakukan fine-tuning model supaya bisa bercerita dalam bahasa Minang. Di laptop sendiri, saya menjalankan model lokal lewat Ollama. Di IoT saya masih di tahap awal: ESP dan Arduino, kebanyakan lewat simulator.",
-      en: "At Tekinfo Hackathon 2026 I fine-tuned a model to tell stories in Minang. On my own laptop I run local models with Ollama. In IoT I’m still starting out: ESP and Arduino, mostly in a simulator.",
+      id: "Proyek saya biasanya berangkat dari hal yang dekat. Untuk teman-teman kampus, saya dan tim membuat [Recca](#P2), marketplace tempat mereka bisa berjualan dan saling menawar. Untuk diri sendiri, saya membuat [VeloKas](#P3), pencatat keuangan yang berjalan di laptop saya. Dan untuk cerita rakyat Minangkabau, ada [KabaAI](#P1), AI yang menuturkannya kembali dalam bahasa Minang.",
+      en: "My projects usually start close to home. For people on my campus, my team and I built [Recca](#P2), a marketplace where they can sell and haggle. For myself I built [VeloKas](#P3), a finance tracker that runs on my own laptop. And for the stories of Minangkabau there’s [KabaAI](#P1), an AI that retells them in Minang.",
     },
     {
-      id: "Saya kuliah di Politeknik Negeri Padang, program studi D4 Teknologi Rekayasa Perangkat Lunak. Bagian yang paling saya nikmati adalah memastikan data dan strukturnya benar sebelum satu baris kode ditulis: entitas apa saja yang ada, siapa memiliki apa, dan kunci mana yang menghubungkannya.",
-      en: "I study at Politeknik Negeri Padang, in the four-year applied degree in Software Engineering Technology. The part I enjoy most is getting the data and its structure right before a line of code is written: which entities exist, who owns what, and which keys connect them.",
+      id: "KabaAI dibuat di Tekinfo Hackathon 2026. Di sana saya melakukan fine-tuning model dengan 440 contoh dalam empat dialek. Di laptop, saya menjalankan model lokal lewat Ollama, supaya data pribadi bisa tetap di tempatnya. IoT saya masih di tahap awal: ESP dan Arduino, lebih sering di simulator daripada di meja.",
+      en: "KabaAI was made at Tekinfo Hackathon 2026, where I fine-tuned a model on 440 examples in four dialects. On my laptop I run local models with Ollama, so personal data can stay where it is. My IoT is still in its early days: ESP and Arduino, more often in a simulator than on my desk.",
     },
     {
-      id: "Proyek saya biasanya berangkat dari hal yang dekat: marketplace untuk teman-teman kampus, pencatat keuangan untuk saya sendiri, dan AI yang bercerita dalam bahasa Minang. Sehari-hari saya memakai React untuk antarmuka dan Jupyter untuk menguji ide dengan data.",
-      en: "My projects usually start close to home: a marketplace for people on my campus, a finance tracker for myself, and an AI that tells stories in Minang. Day to day I use React for interfaces and Jupyter to test ideas with data.",
+      id: "Sekarang saya semester 5 di Politeknik Negeri Padang. Kalau kamu punya ide di bidang AI, web, atau data, mari [ngobrol](#kontak).",
+      en: "I’m in my fifth semester at Politeknik Negeri Padang. If you have an idea in AI, web or data, [let’s talk](#kontak).",
     },
   ] as Teks[],
   fakta: [
