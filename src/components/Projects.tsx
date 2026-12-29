@@ -29,7 +29,7 @@ export function Projects() {
       </div>
       <div className="grid gap-4 min-[680px]:grid-cols-2">
         {proyek.map((p, i) => (
-          <div key={p.id} id={p.id} className={`grid min-w-0 scroll-mt-6 ${lebar(i) ? "min-[680px]:col-span-2" : ""}`}>
+          <div key={p.id} id={p.id} className={`grid min-w-0 ${lebar(i) ? "min-[680px]:col-span-2" : ""}`}>
           <motion.div className="grid min-w-0" initial={{ y: 48 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.15 }}
             transition={{ type: "spring", stiffness: 130, damping: 20, delay: (i % 2) * 0.08 }}>
           <motion.article initial={false} whileHover={{ y: -5 }} whileTap={{ scale: 0.985 }} animate={{ opacity: !bidang || p.bidang.includes(bidang) ? 1 : 0.3 }}

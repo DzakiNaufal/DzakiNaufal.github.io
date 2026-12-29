@@ -27,7 +27,7 @@ export function Hero() {
   useEffect(() => setTigaD(adaWebGL() ? "siap" : "tidak"), []);
 
   return (
-    <header id="atas" className="scroll-mt-32 pt-[clamp(40px,5vw,64px)]">
+    <header id="atas" className="overflow-x-clip scroll-mt-32 pt-[clamp(40px,5vw,64px)]">
       <div className="shell">
         <div className={`grid items-center gap-x-8 ${tigaD === "tidak" ? "" : "min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]"}`}>
           <div>

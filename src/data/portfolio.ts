@@ -2,7 +2,7 @@
 export type Bahasa = "id" | "en";
 export type Teks = Record<Bahasa, string>;
 export type Bidang = "db" | "web";
-export type NodeKey = "dz" | "pr" | "rel" | "trpl" | "db" | "web" | "judul" | "tahun" | "stack";
+export type NodeKey = "dz" | "pr" | "rel" | "trpl" | "db" | "web" | "ai" | "judul" | "tahun" | "stack";
 
 export const profil = {
   nama: "Dzakk",
@@ -11,6 +11,10 @@ export const profil = {
     en: "Software engineering student. I start with the data design, then build the app.",
   } as Teks,
   tentang: [
+    {
+      id: "Saya mahasiswa IT yang suka ngulik banyak hal, apalagi AI.",
+      en: "I’m an IT student who likes to tinker with all sorts of things, AI most of all.",
+    },
     {
       id: "Saya kuliah di program studi D4 Teknologi Rekayasa Perangkat Lunak. Bagian yang paling saya nikmati adalah memastikan data dan strukturnya benar sebelum satu baris kode ditulis: entitas apa saja yang ada, siapa memiliki apa, dan kunci mana yang menghubungkannya.",
       en: "I’m studying software engineering in a four-year applied degree program. The part I enjoy most is getting the data and its structure right before a line of code is written: which entities exist, who owns what, and which keys connect them.",
@@ -23,7 +27,7 @@ export const profil = {
   fakta: [
     [{ id: "Nama", en: "Name" }, { id: "Dzaki Naufal", en: "Dzaki Naufal" }],
     [{ id: "Studi", en: "Studying" }, { id: "D4 Teknologi Rekayasa Perangkat Lunak", en: "Software Engineering Technology (applied degree)" }],
-    [{ id: "Minat", en: "Interests" }, { id: "Perancangan basis data, pengembangan web", en: "Database design, web development" }],
+    [{ id: "Minat", en: "Interests" }, { id: "AI, perancangan basis data, pengembangan web", en: "AI, database design, web development" }],
     [{ id: "Terbuka untuk", en: "Open to" }, { id: "Kolaborasi di bidang web dan analisis data", en: "Collaborating on web and data projects" }],
     [{ id: "Bahasa", en: "Languages" }, { id: "Indonesia", en: "Indonesian" }],
   ] as [Teks, Teks][],
@@ -119,8 +123,8 @@ export const awal: Info = {
 };
 export const simpul: Record<NodeKey, Info> = {
   dz: {
-    sql: "SELECT * FROM dzakk;", kolom: ["id", "prodi", "basis_data", "web"], hasil: [["1", "D4 TRPL", "true", "true"]],
-    arti: { id: "Tabel Dzakk: mahasiswa D4 TRPL yang fokus pada perancangan basis data dan pengembangan web.", en: "The Dzakk table: a software engineering student focused on database design and web development." },
+    sql: "SELECT * FROM dzakk;", kolom: ["id", "prodi", "basis_data", "web", "ai"], hasil: [["1", "D4 TRPL", "true", "true", "true"]],
+    arti: { id: "Tabel Dzakk: mahasiswa D4 TRPL yang fokus pada basis data dan web, dan suka ngulik AI.", en: "The Dzakk table: a software engineering student focused on databases and the web, who likes tinkering with AI." },
   },
   pr: {
     sql: "SELECT id, judul, stack FROM proyek;", kolom: ["id", "judul", "stack"], hasil: proyek.map((p, i) => [String(i + 1), judul(p), { teks: p.stack }]),
@@ -130,6 +134,7 @@ export const simpul: Record<NodeKey, Info> = {
   trpl: { sql: "SELECT prodi FROM dzakk;", kolom: ["prodi"], hasil: [["D4 TRPL"]], arti: { id: "D4 TRPL: program studi Teknologi Rekayasa Perangkat Lunak, jenjang D4.", en: "D4 TRPL: Software Engineering Technology, a four-year applied degree." } },
   db: { sql: "SELECT basis_data FROM dzakk;", kolom: ["basis_data"], hasil: [["true"]], arti: { id: "Basis data: diagram ER, normalisasi, dan SQL.", en: "Databases: ER diagrams, normalization and SQL." } },
   web: { sql: "SELECT web FROM dzakk;", kolom: ["web"], hasil: [["true"]], arti: { id: "Web: antarmuka dan backend aplikasi web.", en: "Web: the interface and backend of web apps." } },
+  ai: { sql: "SELECT ai FROM dzakk;", kolom: ["ai"], hasil: [["true"]], arti: { id: "AI: bidang yang paling suka saya ulik.", en: "AI: the thing I like tinkering with most." } },
   judul: { sql: "SELECT judul FROM proyek;", kolom: ["judul"], hasil: proyek.map((p) => [judul(p)]), arti: { id: "Kolom judul: nama proyek.", en: "The judul column: the project’s title." } },
   tahun: { sql: "SELECT judul, tahun FROM proyek;", kolom: ["judul", "tahun"], hasil: proyek.map((p) => [judul(p), String(p.tahun ?? "")]), arti: { id: "Kolom tahun: kapan proyek dikerjakan.", en: "The tahun column: the year the project was done." } },
   stack: { sql: "SELECT judul, stack FROM proyek;", kolom: ["judul", "stack"], hasil: proyek.map((p) => [judul(p), { teks: p.stack }]), arti: { id: "Kolom stack: bahasa dan alat yang dipakai di proyek itu.", en: "The stack column: the languages and tools the project uses." } },

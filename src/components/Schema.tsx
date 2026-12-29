@@ -94,6 +94,7 @@ export function Schema() {
             {kolom("trpl", "prodi", "D4 TRPL")}
             {kolom("db", "basis_data", "true")}
             {kolom("web", "web", "true")}
+            {kolom("ai", "ai", "true")}
           </div>
           <button ref={rel} type="button" aria-pressed={pilih === "rel"} onClick={() => klik("rel")}
             style={kawat ? { left: kawat.rel[0], top: kawat.rel[1] } : { visibility: "hidden" }}
@@ -112,9 +113,12 @@ export function Schema() {
       </div>
 
       <div className="flex min-w-0 flex-col border-t border-rule min-[960px]:border-t-0 min-[960px]:border-l">
-        <div className="min-h-[6.9em] border-b border-rule px-[clamp(18px,2.4vw,28px)] py-[18px]">
+        <div className="min-h-[10.6em] border-b min-[960px]:min-h-[9.2em] border-rule px-[clamp(18px,2.4vw,28px)] py-[18px]">
           <p className="mb-1.5 text-[0.86rem] text-muted">Query</p>
-          <Ganti k={pilih}><code className="font-mono text-[0.9rem] leading-relaxed wrap-anywhere text-acc">{info.sql}</code></Ganti>
+          <Ganti k={pilih}>
+            <code className="block font-mono text-[0.9rem] leading-relaxed wrap-anywhere text-acc">{info.sql}</code>
+            <p className="mt-2 text-pretty text-muted">{t(info.arti)}</p>
+          </Ganti>
         </div>
         <div aria-live="polite" className="flex flex-1 flex-col px-[clamp(18px,2.4vw,28px)] py-[18px]">
           <p className="mb-1.5 text-[0.86rem] text-muted">{t({ id: `Hasil, ${info.hasil.length} baris`, en: `Result, ${info.hasil.length} ${info.hasil.length === 1 ? "row" : "rows"}` })}</p>
@@ -138,7 +142,6 @@ export function Schema() {
               </table>
             </Ganti>
           </div>
-          <p className="mt-auto min-h-[3.2em] pt-4 text-pretty text-muted">{t(info.arti)}</p>
         </div>
       </div>
     </div>

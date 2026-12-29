@@ -7,8 +7,8 @@ export function About() {
     <section id="tentang" className="grid gap-x-[clamp(40px,8vw,120px)] gap-y-10 min-[860px]:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
       <div>
         <h2 className="heading">{t({ id: "Tentang saya", en: "About me" })}</h2>
-        <p className="mt-6 text-[clamp(1.18rem,2.2vw,1.42rem)] leading-normal tracking-[-0.012em] text-pretty">{t(profil.tentang[0])}</p>
-        <p className="mt-[18px] max-w-[60ch] leading-relaxed text-pretty text-muted">{t(profil.tentang[1])}</p>
+        <p className="mt-6 text-[clamp(1.45rem,3vw,1.95rem)] leading-[1.25] font-medium tracking-[-0.025em] text-balance">{t(profil.tentang[0])}</p>
+        {profil.tentang.slice(1).map((p) => <p key={p.id} className="mt-[18px] max-w-[62ch] leading-relaxed text-pretty text-muted">{t(p)}</p>)}
       </div>
       <dl className="self-end">
         {profil.fakta.map(([k, v]) => (
