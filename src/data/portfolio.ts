@@ -124,12 +124,15 @@ export const proyek: Proyek[] = [
   },
 ];
 
+const sama = (x: string): Teks => ({ id: x, en: x });
+const sebut = (...isi: string[]): Teks[] => isi.map(sama);
 export const keahlian: { nama: Teks; isi: Teks[] }[] = [
-  { nama: { id: "Basis data", en: "Databases" }, isi: [{ id: "Diagram ER (notasi Chen)", en: "ER diagrams (Chen notation)" }, { id: "normalisasi", en: "normalization" }, { id: "MySQL", en: "MySQL" }, { id: "SQLite", en: "SQLite" }] },
-  { nama: { id: "Web", en: "Web" }, isi: [{ id: "TypeScript", en: "TypeScript" }, { id: "React", en: "React" }, { id: "Next.js", en: "Next.js" }, { id: "PHP dan Laravel", en: "PHP and Laravel" }, { id: "FastAPI", en: "FastAPI" }, { id: "Flask", en: "Flask" }, { id: "REST API", en: "REST APIs" }] },
+  { nama: { id: "Web", en: "Web" }, isi: [...sebut("TypeScript", "React", "Next.js", "Tailwind CSS"), { id: "PHP dan Laravel", en: "PHP and Laravel" }, ...sebut("FastAPI"), { id: "REST API", en: "REST APIs" }] },
   { nama: { id: "AI", en: "AI" }, isi: [{ id: "Fine-tuning (QLoRA, Unsloth)", en: "Fine-tuning (QLoRA, Unsloth)" }, { id: "model lokal (Ollama)", en: "local models (Ollama)" }] },
-  { nama: { id: "Pengolahan data", en: "Working with data" }, isi: ["Python", "NumPy", "Pandas", "Jupyter"].map((x) => ({ id: x, en: x })) },
-  { nama: { id: "Alat kerja", en: "Tools" }, isi: [{ id: "Git dan GitHub", en: "Git and GitHub" }, { id: "Figma", en: "Figma" }, { id: "Postman", en: "Postman" }] },
+  { nama: { id: "Basis data", en: "Databases" }, isi: sebut("SQL", "MySQL", "SQLite") },
+  { nama: { id: "Pengolahan data", en: "Working with data" }, isi: sebut("Python", "NumPy", "Pandas", "Jupyter") },
+  { nama: { id: "IoT", en: "IoT" }, isi: [{ id: "Arduino dan ESP, lewat simulator", en: "Arduino and ESP, in a simulator" }] },
+  { nama: { id: "Alat kerja", en: "Tools" }, isi: [{ id: "Git dan GitHub", en: "Git and GitHub" }, ...sebut("Figma", "Postman")] },
 ];
 
 export const langkah: { judul: Teks; isi: Teks }[] = [
@@ -153,7 +156,6 @@ const lima = proyek.slice(0, 5);
 const judul = (p: Proyek): Sel => ({ teks: p.judul, ke: p.id });
 export const adaTahun = proyek.every((p) => p.tahun);
 
-const sama = (x: string): Teks => ({ id: x, en: x });
 /** Nama tabel, relasi, dan kolom di skema. */
 export const nama = {
   proyek: { id: "Proyek", en: "Projects" }, rel: { id: "mengerjakan", en: "works on" },
@@ -187,7 +189,7 @@ export const simpul: Record<NodeKey, Info> = {
     sql: { id: "SELECT prodi FROM dzakk;", en: "SELECT major FROM dzakk;" }, kolom: [nama.prodi], hasil: [[{ teks: nama.trpl }]],
     arti: { id: "D4 TRPL: program studi Teknologi Rekayasa Perangkat Lunak, jenjang D4.", en: "Software Engineering Technology, a four-year applied degree." },
   },
-  db: { sql: { id: "SELECT basis_data FROM dzakk;", en: "SELECT databases FROM dzakk;" }, kolom: [nama.db], hasil: [["true"]], arti: { id: "Basis data: diagram ER, normalisasi, dan SQL.", en: "Databases: ER diagrams, normalization and SQL." } },
+  db: { sql: { id: "SELECT basis_data FROM dzakk;", en: "SELECT databases FROM dzakk;" }, kolom: [nama.db], hasil: [["true"]], arti: { id: "Basis data: SQL dengan MySQL dan SQLite.", en: "Databases: SQL with MySQL and SQLite." } },
   web: minat("web", { id: "Web: antarmuka dan backend aplikasi web.", en: "Web: the interface and backend of web apps." }),
   ai: minat("ai", { id: "AI: mengulik model lokal dan melakukan fine-tuning.", en: "AI: working with local models and fine-tuning them." }),
   iot: minat("iot", { id: "IoT: bidang lain yang suka saya ulik.", en: "IoT: another thing I like tinkering with." }),
